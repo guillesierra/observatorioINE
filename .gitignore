@@ -1,0 +1,7 @@
+dist/
+.DS_Store
+.codex
+*.deb
+data/
+scripts/__pycache__/
+*.pyc

@@ -1,0 +1,3473 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Observatorio INE — Explorador Modular</title>
+  <meta
+    name="description"
+    content="Explorador modular de estadísticas oficiales con pestañas temáticas, preparado para crecer por módulos sobre fuentes institucionales verificadas."
+  >
+  <link rel="stylesheet" href="./styles/main.css">
+</head>
+<body>
+  <header>
+    <a class="logo" href="#home">Observatorio<span>INE</span></a>
+    <span class="header-meta">Fuentes oficiales: INE, Eurostat, FMI y portales estadísticos vinculados</span>
+  </header>
+
+  <section class="explorer-nav fade-in">
+    <div class="primary-tabs-wrap">
+      <div id="primary-tabs" class="primary-tabs" role="tablist" aria-label="Áreas principales"></div>
+    </div>
+
+    <div id="secondary-tabs-wrap" class="secondary-tabs-wrap">
+      <div id="secondary-tabs" class="secondary-tabs" role="tablist" aria-label="Subáreas"></div>
+    </div>
+
+    <div id="module-summary" class="module-summary" aria-live="polite"></div>
+  </section>
+
+  <section id="home-hero" class="hero fade-in" hidden>
+    <div class="hero-copy">
+      <p class="hero-label">Explorador temático · Base modular</p>
+      <h1>Un punto de partida <em>modular</em><br>para todo el INE</h1>
+      <p class="hero-sub">
+        La portada reúne todos los módulos padre del observatorio. Desde ahí puedes bajar a cada submódulo, volver a la
+        principal o subir un nivel con un subheader general sin perder el contexto de navegación.
+      </p>
+    </div>
+
+    <div class="hero-side">
+      <div class="hero-meta-card">
+        <strong>Último dato INE</strong>
+        <p id="latest-period">Portada general</p>
+      </div>
+      <div class="hero-meta-card">
+        <strong>Estado</strong>
+        <div class="status-line" id="load-status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Conectando con las tablas 50913 y 50902</span>
+        </div>
+      </div>
+      <div class="hero-meta-card">
+        <strong>Render</strong>
+        <p id="render-timestamp">Sin render todavía</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="general-subheader" class="general-subheader fade-in" hidden></section>
+
+  <main>
+    <div id="home-view" class="module-view"></div>
+
+    <div id="section-overview-view" class="module-view" hidden></div>
+
+    <div id="ipc-dashboard-view" class="module-view" hidden>
+      <nav class="tabs-wrap fade-in" aria-label="Secciones del módulo IPC">
+        <button class="tab-link" type="button" data-scroll-target="patrones">Señales</button>
+        <button class="tab-link" type="button" data-scroll-target="historico">Histórico</button>
+        <button class="tab-link" type="button" data-scroll-target="territorio">Territorio</button>
+        <button class="tab-link" type="button" data-scroll-target="componentes">Componentes</button>
+        <button class="tab-link" type="button" data-scroll-target="metodo">Método</button>
+      </nav>
+
+      <section id="patrones" class="fade-in">
+      <div class="section-head">
+        <div>
+          <p class="section-title">Señales automáticas</p>
+        </div>
+        <p class="section-summary">
+          Lecturas rápidas calculadas sobre el último dato disponible y su contexto reciente.
+        </p>
+      </div>
+
+      <div class="cards" id="signal-cards">
+        <article class="card"><div class="loading-block">Leyendo la API oficial del INE...</div></article>
+        <article class="card"><div class="loading-block">Calculando divergencias territoriales...</div></article>
+        <article class="card"><div class="loading-block">Midiendo persistencias...</div></article>
+        <article class="card"><div class="loading-block">Comparando grupos del IPC...</div></article>
+      </div>
+
+      <div class="grid-2">
+        <div class="chart-block">
+          <h3>Lectura automática</h3>
+          <p>Patrones sintetizados a partir del último dato del IPC y de su contexto histórico mensual.</p>
+          <div id="insights" class="insights">
+            <div class="loading-block">Redactando lectura automática...</div>
+          </div>
+        </div>
+
+        <div class="chart-block">
+          <h3>Señales complementarias</h3>
+          <p>Indicadores de apoyo para seguir brechas territoriales, persistencias y componentes fuera de guion.</p>
+          <div id="ipc-pattern-cards" class="pattern-grid">
+            <div class="loading-block">Resumiendo señales complementarias...</div>
+          </div>
+        </div>
+      </div>
+      </section>
+
+      <section id="historico" class="fade-in">
+      <div class="section-head">
+        <div>
+          <p class="section-title">Comparativa histórica</p>
+        </div>
+        <p class="section-summary">
+          El foco aquí es comparar la situación actual con el mismo mes de hace 5, 10 y 15 años y detectar qué sale del patrón.
+        </p>
+      </div>
+
+      <div id="historical-snapshot" class="comparison-stack">
+        <div class="loading-block">Buscando cortes comparables a 5, 10 y 15 años...</div>
+      </div>
+
+      <div class="grid-2">
+        <div class="chart-block">
+          <h3>Trayectoria histórica del índice general</h3>
+          <p>Lectura directa del mismo mes para no mezclar estacionalidad con tendencia y ver mejor la posición actual.</p>
+          <div id="historical-chart" class="svg-chart">
+            <div class="loading-block">Montando trayectoria histórica...</div>
+          </div>
+        </div>
+
+        <div class="chart-block">
+          <h3>Rarezas y picos frente a la historia</h3>
+          <p>Territorios y componentes que más se desvían de su propio patrón histórico.</p>
+          <div id="historical-extremes" class="historical-extremes">
+            <div class="loading-block">Midiendo rarezas frente a la historia del IPC...</div>
+          </div>
+        </div>
+      </div>
+      </section>
+
+      <section class="fade-in">
+      <div class="section-head">
+        <div>
+          <p class="section-title">Convergencia</p>
+        </div>
+        <p class="section-summary">
+          La línea negra mide la brecha entre el territorio más alto y el más bajo. La roja marca el IPC nacional.
+        </p>
+      </div>
+
+      <div class="chart-block">
+        <h3>Divergencia territorial frente al dato nacional</h3>
+        <div class="legend">
+          <span class="legend-item"><span class="legend-swatch dark"></span> Brecha entre máximos y mínimos</span>
+          <span class="legend-item"><span class="legend-swatch red"></span> IPC nacional</span>
+        </div>
+        <div id="divergence-chart" class="svg-chart">
+          <div class="loading-block">Preparando serie comparada...</div>
+        </div>
+      </div>
+      </section>
+
+      <section id="territorio" class="fade-in">
+      <div class="section-head">
+        <div>
+          <p class="section-title">Lectura territorial</p>
+        </div>
+        <p class="section-summary">
+          El color del mapa de calor muestra distancia frente al dato nacional: rojo por encima, verde por debajo.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="chart-block">
+          <h3>Mapa de calor de inflación anual por territorio</h3>
+          <p>Últimos 12 meses disponibles. Cada celda muestra la tasa anual y se colorea por su diferencia con España.</p>
+          <div id="heatmap" class="heatmap-wrap">
+            <div class="loading-block">Montando matriz territorial...</div>
+          </div>
+        </div>
+
+        <div class="chart-block">
+          <h3>Ranking actual por comunidad</h3>
+          <p>La marca vertical indica el IPC nacional del mismo mes.</p>
+          <div id="territory-ranking" class="bars">
+            <div class="loading-block">Ordenando territorios...</div>
+          </div>
+        </div>
+      </div>
+      </section>
+
+      <section id="componentes" class="fade-in">
+      <div class="section-head">
+        <div>
+          <p class="section-title">Componentes del IPC</p>
+        </div>
+        <p class="section-summary">
+          No basta con mirar el índice general: aquí se ven las partidas que siguen presionando la inflación.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="chart-block">
+          <h3>Grupos con mayor presión persistente</h3>
+          <p>La barra es el último dato. La marca vertical es la media móvil de 6 meses.</p>
+          <div id="category-ranking" class="bars">
+            <div class="loading-block">Leyendo grupos ECOICOP...</div>
+          </div>
+        </div>
+
+        <div class="chart-block">
+          <h3>Señales de componentes</h3>
+          <p>Resumen de las partidas que más presionan, enfrían o se apartan de su patrón histórico.</p>
+          <div id="ipc-category-pattern-cards" class="pattern-grid">
+            <div class="loading-block">Resumiendo señales de componentes...</div>
+          </div>
+        </div>
+      </div>
+      </section>
+
+      <section id="metodo" class="fade-in">
+      <div class="section-head">
+        <div>
+          <p class="section-title">Método</p>
+        </div>
+        <p class="section-summary">
+          Esta primera versión está especializada en IPC. La siguiente iteración puede ampliar el mismo enfoque a paro,
+          demografía u otras operaciones del INE.
+        </p>
+      </div>
+
+      <div class="method-grid">
+        <article class="method-card">
+          <h3>Qué detecta</h3>
+          <div class="method-list">
+            <span>Máxima presión territorial del último mes</span>
+            <span>Giros mensuales más abruptos</span>
+            <span>Comparativa actual frente a 5, 10 y 15 años</span>
+            <span>Rarezas frente al patrón histórico propio</span>
+            <span>Brecha entre territorios y su evolución</span>
+            <span>Grupos del IPC con presión más persistente</span>
+          </div>
+        </article>
+
+        <article class="method-card">
+          <h3>Tablas utilizadas</h3>
+          <div class="method-list">
+            <span><strong>50913</strong> · IPC por comunidades y ciudades autónomas</span>
+            <span><strong>50902</strong> · IPC nacional por grupos ECOICOP</span>
+            <span>Histórico mensual largo para comparar el mismo mes en 15 años</span>
+            <span>Filtros resueltos con los metadatos de la propia API</span>
+          </div>
+        </article>
+
+        <article class="method-card">
+          <h3>Fuentes directas</h3>
+          <div class="source-list">
+            <a class="source-link" href="https://servicios.ine.es/wstempus/js/ES/GRUPOS_TABLA/50913" target="_blank" rel="noreferrer">
+              <strong>Metadatos</strong>
+              <span>GRUPOS_TABLA/50913</span>
+            </a>
+            <a class="source-link" href="https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/50913" target="_blank" rel="noreferrer">
+              <strong>Territorio</strong>
+              <span>DATOS_TABLA/50913</span>
+            </a>
+            <a class="source-link" href="https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/50902" target="_blank" rel="noreferrer">
+              <strong>Componentes</strong>
+              <span>DATOS_TABLA/50902</span>
+            </a>
+          </div>
+        </article>
+      </div>
+      </section>
+    </div>
+
+    <div id="security-dashboard-view" class="module-view" hidden>
+      <nav class="tabs-wrap fade-in" aria-label="Secciones del módulo Seguridad y justicia">
+        <button class="tab-link" type="button" data-scroll-target="security-senales">Señales</button>
+        <button class="tab-link" type="button" data-scroll-target="security-historico">Histórico</button>
+        <button class="tab-link" type="button" data-scroll-target="security-territorio">Territorio</button>
+        <button class="tab-link" type="button" data-scroll-target="security-tipologias">Tipologías</button>
+        <button class="tab-link" type="button" data-scroll-target="security-edades">Edades</button>
+        <button class="tab-link" type="button" data-scroll-target="security-metodo">Método</button>
+      </nav>
+
+      <section id="security-senales" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Señales automáticas</p>
+          </div>
+          <p class="section-summary">
+            Lectura rápida de delitos, violencia de género y violencia doméstica con el último año disponible del INE.
+          </p>
+        </div>
+
+        <div class="cards" id="security-signal-cards">
+          <article class="card"><div class="loading-block">Leyendo las tablas oficiales del INE...</div></article>
+          <article class="card"><div class="loading-block">Midiendo cambios frente a 2019 y 2014...</div></article>
+          <article class="card"><div class="loading-block">Buscando anomalías dentro de cada serie...</div></article>
+          <article class="card"><div class="loading-block">Preparando una lectura resumida...</div></article>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3>Lectura automática</h3>
+            <p>Patrones sintetizados sobre el último año disponible y la trayectoria histórica real del INE.</p>
+            <div id="security-insights" class="insights">
+              <div class="loading-block">Redactando los principales hallazgos...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3>Señales complementarias</h3>
+            <p>Indicadores de apoyo para no perder de vista menores, denunciados y composición por sexo.</p>
+            <div id="security-pattern-cards" class="pattern-grid">
+              <div class="loading-block">Cruzando tablas de resumen y detalle...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="security-historico" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Comparativa histórica</p>
+          </div>
+          <p class="section-summary">
+            La comparación visual se ancla en 5 y 10 años; la referencia a 15 años se marca solo cuando la propia serie del INE la permite.
+          </p>
+        </div>
+
+        <div id="security-historical-comparison" class="comparison-stack">
+          <div class="loading-block">Montando paneles de comparación histórica...</div>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3>Trayectorias indexadas</h3>
+            <p>Las tres series principales se alinean en una base común para que la evolución relativa sea comparable.</p>
+            <div class="legend">
+              <span class="legend-item"><span class="legend-swatch dark"></span>Delitos de adultos</span>
+              <span class="legend-item"><span class="legend-swatch red"></span>Violencia de género</span>
+              <span class="legend-item"><span class="legend-swatch green"></span>Violencia doméstica</span>
+            </div>
+            <div id="security-trend-chart" class="svg-chart">
+              <div class="loading-block">Trazando evolución indexada...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3>Rarezas de la serie disponible</h3>
+            <p>Se miden máximos, mínimos y desvíos frente al patrón propio de cada bloque.</p>
+            <div id="security-extremes" class="historical-extremes">
+              <div class="loading-block">Calculando extremos y sigmas...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="security-territorio" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Territorio</p>
+          </div>
+          <p class="section-summary">
+            La comparación territorial se presenta en conteos absolutos del INE y se complementa con la desviación de cada territorio frente a su propia historia.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3>Matriz territorial de delitos</h3>
+            <p>Cada fila resume el volumen actual y su distancia frente a 2019, 2014 y la media de la serie 2013-2024.</p>
+            <div id="security-territory-matrix" class="heatmap-wrap">
+              <div class="loading-block">Montando la lectura territorial...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3>Territorios más por encima de su patrón</h3>
+            <p>Se ordenan por desviación positiva sobre su propio histórico disponible, no por tamaño de población.</p>
+            <div id="security-territory-ranking" class="bars">
+              <div class="loading-block">Ordenando desviaciones territoriales...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="security-tipologias" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Tipologías delictivas</p>
+          </div>
+          <p class="section-summary">
+            Aquí se separan el puro volumen actual de las tipologías que están girando con más fuerza respecto a su historia reciente.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3>Tipologías con mayor volumen actual</h3>
+            <p>El ranking recoge las categorías nacionales de mayor tamaño dentro del histórico disponible para adultos condenados.</p>
+            <div id="security-offense-ranking" class="bars">
+              <div class="loading-block">Agrupando tipologías nacionales...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3>Tipologías más fuera de patrón</h3>
+            <p>Se destacan las categorías que más se separan de su media histórica, con especial atención a los movimientos sostenidos.</p>
+            <div id="security-offense-outliers" class="pattern-grid">
+              <div class="loading-block">Midiendo rarezas por tipología...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="security-edades" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Edades y composición</p>
+          </div>
+          <p class="section-summary">
+            Los grupos de edad permiten ver dónde se concentra el volumen y dónde aparecen las desviaciones más difíciles de detectar a simple vista.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3>Violencia de género por edad</h3>
+            <p>Cada grupo se compara con 2019, 2014 y su propia media desde 2011.</p>
+            <div id="security-gender-age-grid" class="heatmap-wrap">
+              <div class="loading-block">Preparando la lectura por edades...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3>Violencia doméstica por edad</h3>
+            <p>La matriz muestra el mismo corte histórico para detectar dónde se concentra la presión actual.</p>
+            <div id="security-domestic-age-grid" class="heatmap-wrap">
+              <div class="loading-block">Preparando la matriz doméstica...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="security-metodo" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Método</p>
+          </div>
+          <p class="section-summary">
+            El módulo usa únicamente la API JSON oficial del INE. No convierte los conteos en tasas y deja visibles los límites reales del histórico disponible.
+          </p>
+        </div>
+
+        <div id="security-method" class="method-grid">
+          <article class="method-card"><div class="loading-block">Documentando tablas y fuentes oficiales...</div></article>
+        </div>
+      </section>
+    </div>
+
+    <div id="synthesis-dashboard-view" class="module-view" hidden>
+      <nav class="tabs-wrap fade-in" aria-label="Secciones del módulo Síntesis estadística">
+        <button class="tab-link" type="button" data-scroll-target="synthesis-observaciones">30 observaciones</button>
+        <button class="tab-link" type="button" data-scroll-target="synthesis-senales">Señales</button>
+        <button class="tab-link" type="button" data-scroll-target="synthesis-relaciones">Relaciones</button>
+        <button class="tab-link" type="button" data-scroll-target="synthesis-territorio">Territorio</button>
+        <button class="tab-link" type="button" data-scroll-target="synthesis-metodo">Método</button>
+      </nav>
+
+      <section id="synthesis-observaciones" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">30 observaciones</p>
+          </div>
+          <p class="section-summary">
+            Primera lectura del cruce completo de datos: treinta hallazgos escritos en lenguaje normal para entender rápido qué territorios y qué temas se mueven juntos.
+          </p>
+        </div>
+
+        <div class="chart-block">
+          <h3>Lo más llamativo del cruce</h3>
+          <p>Estas observaciones salen de mezclar renta, empleo, demografía, salud, servicios, precios, seguridad y más bloques sobre los mismos territorios.</p>
+          <div id="cross-observations" class="insights">
+            <div class="loading-block">Redactando observaciones narrativas del conjunto...</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="synthesis-senales" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Señales automáticas</p>
+          </div>
+          <p class="section-summary">
+            El módulo padre ya no cruza dos series sueltas: resume la base cuantitativa inicial ya poblada para localizar relaciones, ejes latentes y anomalías que no se ven leyendo módulo a módulo.
+          </p>
+        </div>
+
+        <div class="cards" id="cross-signal-cards">
+          <article class="card"><div class="loading-block">Leyendo señales del snapshot multivariable...</div></article>
+          <article class="card"><div class="loading-block">Midiendo correlaciones entre datasets...</div></article>
+          <article class="card"><div class="loading-block">Detectando anomalías territoriales...</div></article>
+          <article class="card"><div class="loading-block">Preparando cobertura e incidencias de ingesta...</div></article>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3>Lectura automática</h3>
+            <p>Resumen narrativo de las relaciones líderes, los territorios más singulares y el alcance real del snapshot analítico.</p>
+            <div id="cross-insights" class="insights">
+              <div class="loading-block">Redactando relaciones, ejes y singularidades...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3>Señales complementarias</h3>
+            <p>Tarjetas de apoyo para seguir los ejes latentes, cuadrantes y cobertura efectiva de la base multivariable.</p>
+            <div id="cross-pattern-cards" class="pattern-grid">
+              <div class="loading-block">Resumiendo ejes latentes y cuadrantes...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="synthesis-relaciones" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Relaciones entre datasets</p>
+          </div>
+          <p class="section-summary">
+            Aquí se ordenan las asociaciones más fuertes entre datasets distintos del fetch inicial, sin presentar ninguna de ellas como causalidad demostrada.
+          </p>
+        </div>
+
+        <div id="cross-relation-cards" class="pattern-grid">
+          <div class="loading-block">Ordenando correlaciones líderes...</div>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3>Patrón positivo más fuerte</h3>
+            <p>Dispersión territorial de la asociación positiva más intensa detectada en la malla multivariable actual.</p>
+            <div id="cross-positive-chart" class="svg-chart">
+              <div class="loading-block">Dibujando la relación positiva principal...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3>Relación inversa más útil</h3>
+            <p>La lectura inversa sirve para localizar territorios que rompen la dirección dominante del resto.</p>
+            <div id="cross-negative-chart" class="svg-chart">
+              <div class="loading-block">Buscando el mejor patrón inverso...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="synthesis-territorio" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Territorio</p>
+          </div>
+          <p class="section-summary">
+            La matriz permite ver en una sola lectura qué territorios se apartan del centro del sistema por dominio temático, no solo por una métrica aislada.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3>Matriz territorial cruzada</h3>
+            <p>Cada celda compara la posición relativa de un territorio dentro de cada gran bloque temático de la base inicial.</p>
+            <div id="cross-territory-grid" class="heatmap-wrap">
+              <div class="loading-block">Montando la matriz territorial transversal...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3>Territorios más singulares</h3>
+            <p>Ranking de los territorios que más se apartan del centro del sistema cuando se combinan todos los dominios disponibles.</p>
+            <div id="cross-territory-ranking" class="bars">
+              <div class="loading-block">Ordenando territorios por anomalía multivariable...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="synthesis-metodo" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Método</p>
+          </div>
+          <p class="section-summary">
+            Esta pieza sintetiza el snapshot derivado de la base SQLite local: correlaciona features entre datasets, condensa estructura latente y mide anomalía territorial.
+          </p>
+        </div>
+
+        <div id="cross-method" class="method-grid">
+          <article class="method-card"><div class="loading-block">Documentando el método transversal...</div></article>
+        </div>
+      </section>
+    </div>
+
+    <div id="synthesis-experimental-dashboard-view" class="module-view" hidden>
+      <nav class="tabs-wrap fade-in" aria-label="Secciones del módulo Síntesis estadística experimental">
+        <button class="tab-link" type="button" data-scroll-target="synthesis-experimental-observaciones">Observaciones</button>
+        <button class="tab-link" type="button" data-scroll-target="synthesis-experimental-senales">Señales</button>
+        <button class="tab-link" type="button" data-scroll-target="synthesis-experimental-relaciones">Relaciones</button>
+        <button class="tab-link" type="button" data-scroll-target="synthesis-experimental-territorio">Territorio</button>
+        <button class="tab-link" type="button" data-scroll-target="synthesis-experimental-metodo">Método</button>
+      </nav>
+
+      <section id="synthesis-experimental-observaciones" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Observaciones</p>
+          </div>
+          <p class="section-summary">
+            Aquí no mandan las correlaciones más previsibles. Esta pasada experimental intenta quedarse con cruces menos directos, escritos en lenguaje normal.
+          </p>
+        </div>
+
+        <div class="chart-block">
+          <h3>Lo menos obvio del cruce</h3>
+          <p>Las frases salen de filtrar bucles demasiado evidentes y dejar solo relaciones transversales que siguen siendo consistentes entre territorios.</p>
+          <div id="experimental-cross-observations" class="insights">
+            <div class="loading-block">Redactando observaciones experimentales del conjunto...</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="synthesis-experimental-senales" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Señales experimentales</p>
+          </div>
+          <p class="section-summary">
+            La selección experimental penaliza varios cruces demasiado directos y prioriza asociaciones menos intuitivas, pero todavía robustas en cobertura.
+          </p>
+        </div>
+
+        <div class="cards" id="experimental-cross-signal-cards">
+          <article class="card"><div class="loading-block">Filtrando relaciones menos previsibles...</div></article>
+          <article class="card"><div class="loading-block">Midiendo cobertura y sorpresa temática...</div></article>
+          <article class="card"><div class="loading-block">Buscando territorios que repiten patrón...</div></article>
+          <article class="card"><div class="loading-block">Preparando diversidad temática del filtro...</div></article>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3>Lectura automática</h3>
+            <p>Resumen de las relaciones menos directas que sobreviven al filtro experimental, sin venderlas como causalidad demostrada.</p>
+            <div id="experimental-cross-insights" class="insights">
+              <div class="loading-block">Resumiendo patrones menos obvios...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3>Señales complementarias</h3>
+            <p>Tarjetas de apoyo para seguir cobertura, diversidad temática y repetición territorial dentro de la selección experimental.</p>
+            <div id="experimental-cross-pattern-cards" class="pattern-grid">
+              <div class="loading-block">Midiendo diversidad temática del filtro...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="synthesis-experimental-relaciones" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Relaciones menos directas</p>
+          </div>
+          <p class="section-summary">
+            Este bloque intenta sacar del foco los empates demasiado obvios entre pobreza, empleo o delito y abrir sitio a relaciones más transversales.
+          </p>
+        </div>
+
+        <div id="experimental-cross-relation-cards" class="pattern-grid">
+          <div class="loading-block">Ordenando la selección experimental...</div>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3>Patrón positivo menos obvio</h3>
+            <p>Dispersión territorial de la asociación positiva que mejor supera el filtro experimental actual.</p>
+            <div id="experimental-cross-positive-chart" class="svg-chart">
+              <div class="loading-block">Dibujando la mejor relación experimental positiva...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3>Desacople menos directo</h3>
+            <p>La relación inversa sirve aquí para localizar territorios donde dos bloques poco conectados se mueven en direcciones opuestas.</p>
+            <div id="experimental-cross-negative-chart" class="svg-chart">
+              <div class="loading-block">Buscando la mejor relación experimental inversa...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="synthesis-experimental-territorio" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Territorio</p>
+          </div>
+          <p class="section-summary">
+            Aquí no se mide anomalía general del sistema, sino qué territorios aparecen una y otra vez sosteniendo relaciones menos directas.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3>Huella territorial del filtro</h3>
+            <p>La matriz cuenta cuántas relaciones menos obvias sostiene cada territorio y qué tipo de patrón repite con más frecuencia.</p>
+            <div id="experimental-cross-territory-grid" class="heatmap-wrap">
+              <div class="loading-block">Montando la matriz territorial experimental...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3>Territorios que más repiten</h3>
+            <p>Ranking de los territorios que aparecen con más frecuencia apoyando relaciones menos directas dentro del filtro actual.</p>
+            <div id="experimental-cross-territory-ranking" class="bars">
+              <div class="loading-block">Ordenando territorios por huella experimental...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="synthesis-experimental-metodo" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Método</p>
+          </div>
+          <p class="section-summary">
+            Esta pieza usa el mismo snapshot base que la síntesis principal, pero cambia la lógica de selección para rebajar relaciones demasiado evidentes.
+          </p>
+        </div>
+
+        <div id="experimental-cross-method" class="method-grid">
+          <article class="method-card"><div class="loading-block">Documentando el filtro experimental...</div></article>
+        </div>
+      </section>
+    </div>
+
+    <div id="environment-dashboard-view" class="module-view" hidden>
+      <nav class="tabs-wrap fade-in" aria-label="Secciones del módulo Agricultura y medio ambiente">
+        <button class="tab-link" type="button" data-scroll-target="env-senales">Señales</button>
+        <button class="tab-link" type="button" data-scroll-target="env-historico">Comparativa</button>
+        <button class="tab-link" type="button" data-scroll-target="env-detalle">Detalle</button>
+        <button class="tab-link" type="button" data-scroll-target="env-ejes">Ejes</button>
+        <button class="tab-link" type="button" data-scroll-target="env-metodo">Método</button>
+      </nav>
+
+      <section id="env-senales" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Señales automáticas</p>
+          </div>
+          <p id="env-signals-summary" class="section-summary">
+            Señales calculadas sobre el último corte oficial disponible del INE para detectar picos, rarezas y cambios relevantes.
+          </p>
+        </div>
+
+        <div class="cards" id="env-signal-cards">
+          <article class="card"><div class="loading-block">Leyendo tablas oficiales del INE...</div></article>
+          <article class="card"><div class="loading-block">Buscando rarezas y cambios relevantes...</div></article>
+          <article class="card"><div class="loading-block">Midiendo comparativas históricas...</div></article>
+          <article class="card"><div class="loading-block">Preparando una lectura resumida...</div></article>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3 id="env-insights-title">Lectura automática</h3>
+            <p id="env-insights-copy">Resumen narrativo del patrón dominante, sus contraejemplos y el contexto real del último dato oficial.</p>
+            <div id="env-insights" class="insights">
+              <div class="loading-block">Redactando lectura automática...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3 id="env-patterns-title">Señales complementarias</h3>
+            <p id="env-patterns-copy">Tarjetas de apoyo para no perder de vista los cambios menos evidentes del conjunto.</p>
+            <div id="env-pattern-cards" class="pattern-grid">
+              <div class="loading-block">Preparando señales complementarias...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="env-historico" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Comparativa</p>
+          </div>
+          <p id="env-comparison-summary" class="section-summary">
+            El foco de esta sección es situar el dato actual frente a sus referencias históricas o, cuando no existe serie larga, frente a su estructura disponible.
+          </p>
+        </div>
+
+        <div id="env-comparison" class="comparison-stack">
+          <div class="loading-block">Montando cortes comparativos...</div>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3 id="env-trend-title">Trayectoria principal</h3>
+            <p id="env-trend-copy">Serie central para entender la tendencia del módulo sin perder el contexto del último corte.</p>
+            <div id="env-trend-chart" class="svg-chart">
+              <div class="loading-block">Dibujando la trayectoria principal...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3 id="env-extremes-title">Picos y rarezas</h3>
+            <p id="env-extremes-copy">Lecturas de apoyo para separar el simple tamaño del dato de los cambios más fuera de patrón.</p>
+            <div id="env-extremes" class="historical-extremes">
+              <div class="loading-block">Calculando picos y rarezas...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="env-detalle" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p id="env-detail-title" class="section-title">Detalle</p>
+          </div>
+          <p id="env-detail-summary" class="section-summary">
+            La matriz y el ranking muestran dónde se concentra hoy la presión principal del módulo.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3 id="env-detail-grid-title">Matriz principal</h3>
+            <p id="env-detail-grid-copy">Vista comparada de las unidades más relevantes del módulo en el último corte disponible.</p>
+            <div id="env-detail-grid" class="heatmap-wrap">
+              <div class="loading-block">Montando la matriz principal...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3 id="env-detail-ranking-title">Ranking principal</h3>
+            <p id="env-detail-ranking-copy">Ordenación de las unidades con más peso o con más tensión relativa en el último corte.</p>
+            <div id="env-detail-ranking" class="bars">
+              <div class="loading-block">Ordenando el ranking principal...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="env-ejes" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p id="env-axis-title" class="section-title">Ejes clave</p>
+          </div>
+          <p id="env-axis-summary" class="section-summary">
+            Aquí se condensan los componentes o dimensiones que mejor explican la lectura del submódulo.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3 id="env-axis-ranking-title">Dimensiones líderes</h3>
+            <p id="env-axis-ranking-copy">Ranking de componentes que más pesan o más cambian dentro del bloque analizado.</p>
+            <div id="env-axis-ranking" class="bars">
+              <div class="loading-block">Ordenando dimensiones líderes...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3 id="env-axis-cards-title">Claves de lectura</h3>
+            <p id="env-axis-cards-copy">Tarjetas para seguir patrones sectoriales, estructurales o de composición que no se ven a simple vista.</p>
+            <div id="env-axis-cards" class="pattern-grid">
+              <div class="loading-block">Resumiendo claves de lectura...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="env-metodo" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Método</p>
+          </div>
+          <p id="env-method-summary" class="section-summary">
+            Esta pieza usa únicamente la API JSON oficial del INE y adapta la lectura visual al tipo de serie disponible en cada operación.
+          </p>
+        </div>
+
+        <div id="env-method" class="method-grid">
+          <article class="method-card"><div class="loading-block">Documentando método y fuentes oficiales...</div></article>
+        </div>
+      </section>
+    </div>
+
+    <div id="science-dashboard-view" class="module-view" hidden>
+      <nav class="tabs-wrap fade-in" aria-label="Secciones del módulo Ciencia y tecnología">
+        <button class="tab-link" type="button" data-scroll-target="science-senales">Señales</button>
+        <button class="tab-link" type="button" data-scroll-target="science-historico">Comparativa</button>
+        <button class="tab-link" type="button" data-scroll-target="science-detalle">Detalle</button>
+        <button class="tab-link" type="button" data-scroll-target="science-ejes">Ejes</button>
+        <button class="tab-link" type="button" data-scroll-target="science-metodo">Método</button>
+      </nav>
+
+      <section id="science-senales" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Señales automáticas</p>
+          </div>
+          <p id="science-signals-summary" class="section-summary">
+            Señales calculadas sobre el último corte oficial del INE para detectar aceleraciones, brechas territoriales y patrones difíciles de ver a simple vista.
+          </p>
+        </div>
+
+        <div class="cards" id="science-signal-cards">
+          <article class="card"><div class="loading-block">Leyendo tablas oficiales del INE...</div></article>
+          <article class="card"><div class="loading-block">Midiendo brechas y rarezas...</div></article>
+          <article class="card"><div class="loading-block">Buscando territorios líderes y rezagados...</div></article>
+          <article class="card"><div class="loading-block">Preparando una lectura resumida...</div></article>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3 id="science-insights-title">Lectura automática</h3>
+            <p id="science-insights-copy">Resumen narrativo del patrón dominante, sus contraejemplos y el alcance real del dato disponible.</p>
+            <div id="science-insights" class="insights">
+              <div class="loading-block">Redactando lectura automática...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3 id="science-patterns-title">Señales complementarias</h3>
+            <p id="science-patterns-copy">Tarjetas de apoyo para seguir brechas, continuidad e intensidad dentro del submódulo.</p>
+            <div id="science-pattern-cards" class="pattern-grid">
+              <div class="loading-block">Preparando señales complementarias...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="science-historico" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Comparativa</p>
+          </div>
+          <p id="science-comparison-summary" class="section-summary">
+            Esta sección sitúa el dato actual frente a sus referencias comparables o, cuando el submódulo es transversal, frente a sus capas internas de intensidad.
+          </p>
+        </div>
+
+        <div id="science-comparison" class="comparison-stack">
+          <div class="loading-block">Montando cortes comparativos...</div>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3 id="science-trend-title">Trayectoria principal</h3>
+            <p id="science-trend-copy">Serie o mapa estructural central para entender la posición actual sin perder el contexto general del módulo.</p>
+            <div id="science-trend-chart" class="svg-chart">
+              <div class="loading-block">Dibujando la trayectoria principal...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3 id="science-extremes-title">Picos y rarezas</h3>
+            <p id="science-extremes-copy">Lecturas de apoyo para separar tamaño, intensidad y desviaciones fuera de patrón.</p>
+            <div id="science-extremes" class="historical-extremes">
+              <div class="loading-block">Calculando picos y rarezas...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="science-detalle" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p id="science-detail-title" class="section-title">Detalle</p>
+          </div>
+          <p id="science-detail-summary" class="section-summary">
+            La matriz y el ranking ayudan a ver dónde se concentra hoy la intensidad principal del submódulo.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3 id="science-detail-grid-title">Matriz principal</h3>
+            <p id="science-detail-grid-copy">Vista comparada de las unidades más relevantes del módulo en el último corte disponible.</p>
+            <div id="science-detail-grid" class="heatmap-wrap">
+              <div class="loading-block">Montando la matriz principal...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3 id="science-detail-ranking-title">Ranking principal</h3>
+            <p id="science-detail-ranking-copy">Ordenación de territorios con mayor intensidad actual o mayor tensión relativa.</p>
+            <div id="science-detail-ranking" class="bars">
+              <div class="loading-block">Ordenando el ranking principal...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="science-ejes" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p id="science-axis-title" class="section-title">Ejes clave</p>
+          </div>
+          <p id="science-axis-summary" class="section-summary">
+            Aquí se condensan los diferenciales o dimensiones que mejor explican el comportamiento del submódulo.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3 id="science-axis-ranking-title">Dimensiones líderes</h3>
+            <p id="science-axis-ranking-copy">Ranking de los componentes o territorios que más empujan la lectura actual.</p>
+            <div id="science-axis-ranking" class="bars">
+              <div class="loading-block">Ordenando dimensiones líderes...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3 id="science-axis-cards-title">Claves de lectura</h3>
+            <p id="science-axis-cards-copy">Tarjetas para seguir convergencia, intensidad y señales menos evidentes del conjunto.</p>
+            <div id="science-axis-cards" class="pattern-grid">
+              <div class="loading-block">Resumiendo claves de lectura...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="science-metodo" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Método</p>
+          </div>
+          <p id="science-method-summary" class="section-summary">
+            Esta pieza usa únicamente la API JSON oficial del INE y adapta la lectura al tipo de dato realmente disponible en cada operación.
+          </p>
+        </div>
+
+        <div id="science-method" class="method-grid">
+          <article class="method-card"><div class="loading-block">Documentando método y fuentes oficiales...</div></article>
+        </div>
+      </section>
+    </div>
+
+    <div id="demography-dashboard-view" class="module-view" hidden>
+      <nav class="tabs-wrap fade-in" aria-label="Secciones del módulo Demografía y población">
+        <button class="tab-link" type="button" data-scroll-target="demography-senales">Señales</button>
+        <button class="tab-link" type="button" data-scroll-target="demography-historico">Comparativa</button>
+        <button class="tab-link" type="button" data-scroll-target="demography-detalle">Detalle</button>
+        <button class="tab-link" type="button" data-scroll-target="demography-ejes">Ejes</button>
+        <button class="tab-link" type="button" data-scroll-target="demography-metodo">Método</button>
+      </nav>
+
+      <section id="demography-senales" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Señales automáticas</p>
+          </div>
+          <p id="demography-signals-summary" class="section-summary">
+            Señales calculadas sobre el último corte oficial del INE para detectar crecimiento, envejecimiento, concentración y tensiones demográficas difíciles de ver a simple vista.
+          </p>
+        </div>
+
+        <div class="cards" id="demography-signal-cards">
+          <article class="card"><div class="loading-block">Leyendo tablas oficiales del INE...</div></article>
+          <article class="card"><div class="loading-block">Midiendo brechas y rarezas...</div></article>
+          <article class="card"><div class="loading-block">Buscando territorios líderes y rezagados...</div></article>
+          <article class="card"><div class="loading-block">Preparando una lectura resumida...</div></article>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3 id="demography-insights-title">Lectura automática</h3>
+            <p id="demography-insights-copy">Resumen narrativo del patrón dominante, sus contraejemplos y el alcance real del dato disponible.</p>
+            <div id="demography-insights" class="insights">
+              <div class="loading-block">Redactando lectura automática...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3 id="demography-patterns-title">Señales complementarias</h3>
+            <p id="demography-patterns-copy">Tarjetas de apoyo para seguir los ejes menos evidentes del submódulo.</p>
+            <div id="demography-pattern-cards" class="pattern-grid">
+              <div class="loading-block">Preparando señales complementarias...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="demography-historico" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Comparativa</p>
+          </div>
+          <p id="demography-comparison-summary" class="section-summary">
+            Esta sección sitúa el dato actual frente a sus referencias comparables o, cuando la serie es corta, frente al arranque observable.
+          </p>
+        </div>
+
+        <div id="demography-comparison" class="comparison-stack">
+          <div class="loading-block">Montando cortes comparativos...</div>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3 id="demography-trend-title">Trayectoria principal</h3>
+            <p id="demography-trend-copy">Serie o mapa estructural central para entender la posición actual sin perder el contexto general del módulo.</p>
+            <div id="demography-trend-chart" class="svg-chart">
+              <div class="loading-block">Dibujando la trayectoria principal...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3 id="demography-extremes-title">Picos y rarezas</h3>
+            <p id="demography-extremes-copy">Lecturas de apoyo para separar tamaño, intensidad y desviaciones fuera de patrón.</p>
+            <div id="demography-extremes" class="historical-extremes">
+              <div class="loading-block">Calculando picos y rarezas...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="demography-detalle" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p id="demography-detail-title" class="section-title">Detalle</p>
+          </div>
+          <p id="demography-detail-summary" class="section-summary">
+            La matriz y el ranking ayudan a ver dónde se concentra hoy la intensidad principal del submódulo.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3 id="demography-detail-grid-title">Matriz principal</h3>
+            <p id="demography-detail-grid-copy">Vista comparada de las unidades más relevantes del módulo en el último corte disponible.</p>
+            <div id="demography-detail-grid" class="heatmap-wrap">
+              <div class="loading-block">Montando la matriz principal...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3 id="demography-detail-ranking-title">Ranking principal</h3>
+            <p id="demography-detail-ranking-copy">Ordenación de territorios con mayor intensidad actual o mayor tensión relativa.</p>
+            <div id="demography-detail-ranking" class="bars">
+              <div class="loading-block">Ordenando el ranking principal...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="demography-ejes" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p id="demography-axis-title" class="section-title">Ejes clave</p>
+          </div>
+          <p id="demography-axis-summary" class="section-summary">
+            Aquí se condensan los diferenciales o dimensiones que mejor explican el comportamiento del submódulo.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3 id="demography-axis-ranking-title">Dimensiones líderes</h3>
+            <p id="demography-axis-ranking-copy">Ranking de los componentes o territorios que más empujan la lectura actual.</p>
+            <div id="demography-axis-ranking" class="bars">
+              <div class="loading-block">Ordenando dimensiones líderes...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3 id="demography-axis-cards-title">Claves de lectura</h3>
+            <p id="demography-axis-cards-copy">Tarjetas para seguir convergencia, intensidad y señales menos evidentes del conjunto.</p>
+            <div id="demography-axis-cards" class="pattern-grid">
+              <div class="loading-block">Resumiendo claves de lectura...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="demography-metodo" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Método</p>
+          </div>
+          <p id="demography-method-summary" class="section-summary">
+            Esta pieza usa únicamente la API JSON oficial del INE y adapta la lectura al tipo de dato realmente disponible en cada operación.
+          </p>
+        </div>
+
+        <div id="demography-method" class="method-grid">
+          <article class="method-card"><div class="loading-block">Documentando método y fuentes oficiales...</div></article>
+        </div>
+      </section>
+    </div>
+
+    <div id="economy-dashboard-view" class="module-view" hidden>
+      <nav class="tabs-wrap fade-in" aria-label="Secciones del módulo Economía">
+        <button class="tab-link" type="button" data-scroll-target="economy-senales">Señales</button>
+        <button class="tab-link" type="button" data-scroll-target="economy-historico">Comparativa</button>
+        <button class="tab-link" type="button" data-scroll-target="economy-detalle">Detalle</button>
+        <button class="tab-link" type="button" data-scroll-target="economy-ejes">Ejes</button>
+        <button class="tab-link" type="button" data-scroll-target="economy-metodo">Método</button>
+      </nav>
+
+      <section id="economy-senales" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Señales automáticas</p>
+          </div>
+          <p id="economy-signals-summary" class="section-summary">
+            Señales calculadas sobre el último corte oficial del INE para detectar liderazgo, frenazo y cambios estructurales difíciles de ver a simple vista.
+          </p>
+        </div>
+
+        <div class="cards" id="economy-signal-cards">
+          <article class="card"><div class="loading-block">Leyendo tablas oficiales del INE...</div></article>
+          <article class="card"><div class="loading-block">Midiendo brechas y rarezas...</div></article>
+          <article class="card"><div class="loading-block">Buscando territorios líderes y rezagados...</div></article>
+          <article class="card"><div class="loading-block">Preparando una lectura resumida...</div></article>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3 id="economy-insights-title">Lectura automática</h3>
+            <p id="economy-insights-copy">Resumen narrativo del patrón dominante, sus contraejemplos y el alcance real del dato disponible.</p>
+            <div id="economy-insights" class="insights">
+              <div class="loading-block">Redactando lectura automática...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3 id="economy-patterns-title">Señales complementarias</h3>
+            <p id="economy-patterns-copy">Tarjetas de apoyo para seguir los ejes menos evidentes del submódulo.</p>
+            <div id="economy-pattern-cards" class="pattern-grid">
+              <div class="loading-block">Preparando señales complementarias...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="economy-historico" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Comparativa</p>
+          </div>
+          <p id="economy-comparison-summary" class="section-summary">
+            Esta sección sitúa el dato actual frente a sus referencias comparables o, cuando la serie es corta, frente al arranque observable.
+          </p>
+        </div>
+
+        <div id="economy-comparison" class="comparison-stack">
+          <div class="loading-block">Montando cortes comparativos...</div>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3 id="economy-trend-title">Trayectoria principal</h3>
+            <p id="economy-trend-copy">Serie o mapa estructural central para entender la posición actual sin perder el contexto general del módulo.</p>
+            <div id="economy-trend-chart" class="svg-chart">
+              <div class="loading-block">Dibujando la trayectoria principal...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3 id="economy-extremes-title">Picos y rarezas</h3>
+            <p id="economy-extremes-copy">Lecturas de apoyo para separar tamaño, intensidad y desviaciones fuera de patrón.</p>
+            <div id="economy-extremes" class="historical-extremes">
+              <div class="loading-block">Calculando picos y rarezas...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="economy-detalle" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p id="economy-detail-title" class="section-title">Detalle</p>
+          </div>
+          <p id="economy-detail-summary" class="section-summary">
+            La matriz y el ranking ayudan a ver dónde se concentra hoy la intensidad principal del submódulo.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3 id="economy-detail-grid-title">Matriz principal</h3>
+            <p id="economy-detail-grid-copy">Vista comparada de las unidades más relevantes del módulo en el último corte disponible.</p>
+            <div id="economy-detail-grid" class="heatmap-wrap">
+              <div class="loading-block">Montando la matriz principal...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3 id="economy-detail-ranking-title">Ranking principal</h3>
+            <p id="economy-detail-ranking-copy">Ordenación de territorios con mayor intensidad actual o mayor tensión relativa.</p>
+            <div id="economy-detail-ranking" class="bars">
+              <div class="loading-block">Ordenando el ranking principal...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="economy-ejes" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p id="economy-axis-title" class="section-title">Ejes clave</p>
+          </div>
+          <p id="economy-axis-summary" class="section-summary">
+            Aquí se condensan los diferenciales o dimensiones que mejor explican el comportamiento del submódulo.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3 id="economy-axis-ranking-title">Dimensiones líderes</h3>
+            <p id="economy-axis-ranking-copy">Ranking de los componentes o territorios que más empujan la lectura actual.</p>
+            <div id="economy-axis-ranking" class="bars">
+              <div class="loading-block">Ordenando dimensiones líderes...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3 id="economy-axis-cards-title">Claves de lectura</h3>
+            <p id="economy-axis-cards-copy">Tarjetas para seguir convergencia, intensidad y señales menos evidentes del conjunto.</p>
+            <div id="economy-axis-cards" class="pattern-grid">
+              <div class="loading-block">Resumiendo claves de lectura...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="economy-metodo" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Método</p>
+          </div>
+          <p id="economy-method-summary" class="section-summary">
+            Esta pieza usa únicamente la API JSON oficial del INE y adapta la lectura al tipo de dato realmente disponible en cada operación.
+          </p>
+        </div>
+
+        <div id="economy-method" class="method-grid">
+          <article class="method-card"><div class="loading-block">Documentando método y fuentes oficiales...</div></article>
+        </div>
+      </section>
+    </div>
+
+    <div id="industry-dashboard-view" class="module-view" hidden>
+      <nav class="tabs-wrap fade-in" aria-label="Secciones del módulo Industria, energía y construcción">
+        <button class="tab-link" type="button" data-scroll-target="industry-senales">Señales</button>
+        <button class="tab-link" type="button" data-scroll-target="industry-historico">Comparativa</button>
+        <button class="tab-link" type="button" data-scroll-target="industry-detalle">Detalle</button>
+        <button class="tab-link" type="button" data-scroll-target="industry-ejes">Ejes</button>
+        <button class="tab-link" type="button" data-scroll-target="industry-metodo">Método</button>
+      </nav>
+
+      <section id="industry-senales" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Señales automáticas</p>
+          </div>
+          <p id="industry-signals-summary" class="section-summary">
+            Señales calculadas sobre el último corte oficial del INE para detectar tensión industrial, arrastre energético y calor del mercado de la vivienda.
+          </p>
+        </div>
+
+        <div class="cards" id="industry-signal-cards">
+          <article class="card"><div class="loading-block">Leyendo tablas oficiales del INE...</div></article>
+          <article class="card"><div class="loading-block">Midiendo brechas y rarezas...</div></article>
+          <article class="card"><div class="loading-block">Buscando territorios líderes y rezagados...</div></article>
+          <article class="card"><div class="loading-block">Preparando una lectura resumida...</div></article>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3 id="industry-insights-title">Lectura automática</h3>
+            <p id="industry-insights-copy">Resumen narrativo del patrón dominante, sus contraejemplos y el alcance real del dato disponible.</p>
+            <div id="industry-insights" class="insights">
+              <div class="loading-block">Redactando lectura automática...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3 id="industry-patterns-title">Señales complementarias</h3>
+            <p id="industry-patterns-copy">Tarjetas de apoyo para seguir los ejes menos evidentes del submódulo.</p>
+            <div id="industry-pattern-cards" class="pattern-grid">
+              <div class="loading-block">Preparando señales complementarias...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="industry-historico" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Comparativa</p>
+          </div>
+          <p id="industry-comparison-summary" class="section-summary">
+            Esta sección sitúa el dato actual frente a sus referencias comparables o, cuando conviven dos tablas, frente a cada frecuencia homogénea del módulo.
+          </p>
+        </div>
+
+        <div id="industry-comparison" class="comparison-stack">
+          <div class="loading-block">Montando cortes comparativos...</div>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3 id="industry-trend-title">Trayectoria principal</h3>
+            <p id="industry-trend-copy">Serie o mapa estructural central para entender la posición actual sin perder el contexto general del módulo.</p>
+            <div id="industry-trend-chart" class="svg-chart">
+              <div class="loading-block">Dibujando la trayectoria principal...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3 id="industry-extremes-title">Picos y rarezas</h3>
+            <p id="industry-extremes-copy">Lecturas de apoyo para separar tamaño, intensidad y desviaciones fuera de patrón.</p>
+            <div id="industry-extremes" class="historical-extremes">
+              <div class="loading-block">Calculando picos y rarezas...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="industry-detalle" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p id="industry-detail-title" class="section-title">Detalle</p>
+          </div>
+          <p id="industry-detail-summary" class="section-summary">
+            La matriz y el ranking ayudan a ver dónde se concentra hoy la intensidad principal del submódulo.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3 id="industry-detail-grid-title">Matriz principal</h3>
+            <p id="industry-detail-grid-copy">Vista comparada de las unidades más relevantes del módulo en el último corte disponible.</p>
+            <div id="industry-detail-grid" class="heatmap-wrap">
+              <div class="loading-block">Montando la matriz principal...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3 id="industry-detail-ranking-title">Ranking principal</h3>
+            <p id="industry-detail-ranking-copy">Ordenación de territorios con mayor intensidad actual o mayor tensión relativa.</p>
+            <div id="industry-detail-ranking" class="bars">
+              <div class="loading-block">Ordenando el ranking principal...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="industry-ejes" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p id="industry-axis-title" class="section-title">Ejes clave</p>
+          </div>
+          <p id="industry-axis-summary" class="section-summary">
+            Aquí se condensan los diferenciales o dimensiones que mejor explican el comportamiento del submódulo.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3 id="industry-axis-ranking-title">Dimensiones líderes</h3>
+            <p id="industry-axis-ranking-copy">Ranking de los componentes o territorios que más empujan la lectura actual.</p>
+            <div id="industry-axis-ranking" class="bars">
+              <div class="loading-block">Ordenando dimensiones líderes...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3 id="industry-axis-cards-title">Claves de lectura</h3>
+            <p id="industry-axis-cards-copy">Tarjetas para seguir convergencia, intensidad y señales menos evidentes del conjunto.</p>
+            <div id="industry-axis-cards" class="pattern-grid">
+              <div class="loading-block">Resumiendo claves de lectura...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="industry-metodo" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Método</p>
+          </div>
+          <p id="industry-method-summary" class="section-summary">
+            Esta pieza usa únicamente la API JSON oficial del INE y adapta la lectura al tipo de dato realmente disponible en cada operación.
+          </p>
+        </div>
+
+        <div id="industry-method" class="method-grid">
+          <article class="method-card"><div class="loading-block">Documentando método y fuentes oficiales...</div></article>
+        </div>
+      </section>
+    </div>
+
+    <div id="labor-dashboard-view" class="module-view" hidden>
+      <nav class="tabs-wrap fade-in" aria-label="Secciones del módulo Mercado laboral">
+        <button class="tab-link" type="button" data-scroll-target="labor-senales">Señales</button>
+        <button class="tab-link" type="button" data-scroll-target="labor-historico">Comparativa</button>
+        <button class="tab-link" type="button" data-scroll-target="labor-detalle">Detalle</button>
+        <button class="tab-link" type="button" data-scroll-target="labor-ejes">Ejes</button>
+        <button class="tab-link" type="button" data-scroll-target="labor-metodo">Método</button>
+      </nav>
+
+      <section id="labor-senales" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Señales automáticas</p>
+          </div>
+          <p id="labor-signals-summary" class="section-summary">
+            Señales calculadas sobre el último corte oficial del INE para detectar tensiones, brechas y rarezas del mercado laboral.
+          </p>
+        </div>
+
+        <div class="cards" id="labor-signal-cards">
+          <article class="card"><div class="loading-block">Leyendo tablas oficiales del INE...</div></article>
+          <article class="card"><div class="loading-block">Buscando rarezas y cambios relevantes...</div></article>
+          <article class="card"><div class="loading-block">Midiendo comparativas históricas...</div></article>
+          <article class="card"><div class="loading-block">Preparando una lectura resumida...</div></article>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3 id="labor-insights-title">Lectura automática</h3>
+            <p id="labor-insights-copy">Resumen narrativo del patrón dominante, sus contraejemplos y el contexto real del último dato oficial.</p>
+            <div id="labor-insights" class="insights">
+              <div class="loading-block">Redactando lectura automática...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3 id="labor-patterns-title">Señales complementarias</h3>
+            <p id="labor-patterns-copy">Tarjetas de apoyo para no perder de vista los cambios menos evidentes del conjunto.</p>
+            <div id="labor-pattern-cards" class="pattern-grid">
+              <div class="loading-block">Preparando señales complementarias...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="labor-historico" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Comparativa</p>
+          </div>
+          <p id="labor-comparison-summary" class="section-summary">
+            El foco de esta sección es situar el dato actual frente a sus referencias históricas o, cuando no existe serie larga, frente a su estructura disponible.
+          </p>
+        </div>
+
+        <div id="labor-comparison" class="comparison-stack">
+          <div class="loading-block">Montando cortes comparativos...</div>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3 id="labor-trend-title">Trayectoria principal</h3>
+            <p id="labor-trend-copy">Serie central para entender la tendencia del módulo sin perder el contexto del último corte.</p>
+            <div id="labor-trend-chart" class="svg-chart">
+              <div class="loading-block">Dibujando la trayectoria principal...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3 id="labor-extremes-title">Picos y rarezas</h3>
+            <p id="labor-extremes-copy">Lecturas de apoyo para separar el simple tamaño del dato de los cambios más fuera de patrón.</p>
+            <div id="labor-extremes" class="historical-extremes">
+              <div class="loading-block">Calculando picos y rarezas...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="labor-detalle" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p id="labor-detail-title" class="section-title">Detalle</p>
+          </div>
+          <p id="labor-detail-summary" class="section-summary">
+            La matriz y el ranking muestran dónde se concentra hoy la presión principal del módulo.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3 id="labor-detail-grid-title">Matriz principal</h3>
+            <p id="labor-detail-grid-copy">Vista comparada de las unidades más relevantes del módulo en el último corte disponible.</p>
+            <div id="labor-detail-grid" class="heatmap-wrap">
+              <div class="loading-block">Montando la matriz principal...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3 id="labor-detail-ranking-title">Ranking principal</h3>
+            <p id="labor-detail-ranking-copy">Ordenación de las unidades con más peso o con más tensión relativa en el último corte.</p>
+            <div id="labor-detail-ranking" class="bars">
+              <div class="loading-block">Ordenando el ranking principal...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="labor-ejes" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p id="labor-axis-title" class="section-title">Ejes clave</p>
+          </div>
+          <p id="labor-axis-summary" class="section-summary">
+            Aquí se condensan los componentes o dimensiones que mejor explican la lectura del submódulo.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3 id="labor-axis-ranking-title">Dimensiones líderes</h3>
+            <p id="labor-axis-ranking-copy">Ranking de componentes que más pesan o más cambian dentro del bloque analizado.</p>
+            <div id="labor-axis-ranking" class="bars">
+              <div class="loading-block">Ordenando dimensiones líderes...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3 id="labor-axis-cards-title">Claves de lectura</h3>
+            <p id="labor-axis-cards-copy">Tarjetas para seguir patrones sectoriales, estructurales o de composición que no se ven a simple vista.</p>
+            <div id="labor-axis-cards" class="pattern-grid">
+              <div class="loading-block">Resumiendo claves de lectura...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="labor-metodo" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Método</p>
+          </div>
+          <p id="labor-method-summary" class="section-summary">
+            Esta pieza usa únicamente la API JSON oficial del INE y adapta la lectura visual al tipo de serie disponible en cada operación.
+          </p>
+        </div>
+
+        <div id="labor-method" class="method-grid">
+          <article class="method-card"><div class="loading-block">Documentando método y fuentes oficiales...</div></article>
+        </div>
+      </section>
+    </div>
+
+    <div id="living-dashboard-view" class="module-view" hidden>
+      <nav class="tabs-wrap fade-in" aria-label="Secciones del módulo Condiciones de vida">
+        <button class="tab-link" type="button" data-scroll-target="living-senales">Señales</button>
+        <button class="tab-link" type="button" data-scroll-target="living-historico">Comparativa</button>
+        <button class="tab-link" type="button" data-scroll-target="living-detalle">Detalle</button>
+        <button class="tab-link" type="button" data-scroll-target="living-ejes">Ejes</button>
+        <button class="tab-link" type="button" data-scroll-target="living-metodo">Método</button>
+      </nav>
+
+      <section id="living-senales" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Señales automáticas</p>
+          </div>
+          <p id="living-signals-summary" class="section-summary">
+            Señales calculadas sobre el último corte oficial de la ECV para detectar renta, pobreza, exclusión y rarezas territoriales.
+          </p>
+        </div>
+
+        <div class="cards" id="living-signal-cards">
+          <article class="card"><div class="loading-block">Leyendo tablas oficiales del INE...</div></article>
+          <article class="card"><div class="loading-block">Buscando rarezas y cambios relevantes...</div></article>
+          <article class="card"><div class="loading-block">Midiendo comparativas históricas...</div></article>
+          <article class="card"><div class="loading-block">Preparando una lectura resumida...</div></article>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3>Lectura automática</h3>
+            <p id="living-insights-copy">Resumen narrativo del patrón dominante, sus contraejemplos y el contexto real del último dato oficial.</p>
+            <div id="living-insights" class="insights">
+              <div class="loading-block">Redactando lectura automática...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3>Señales complementarias</h3>
+            <p id="living-patterns-copy">Tarjetas de apoyo para no perder de vista los cambios menos evidentes del conjunto.</p>
+            <div id="living-pattern-cards" class="pattern-grid">
+              <div class="loading-block">Preparando señales complementarias...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="living-historico" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Comparativa</p>
+          </div>
+          <p id="living-comparison-summary" class="section-summary">
+            El foco de esta sección es situar el dato actual frente a referencias homogéneas a 5, 10 y 15 años cuando el histórico oficial llega.
+          </p>
+        </div>
+
+        <div id="living-comparison" class="comparison-stack">
+          <div class="loading-block">Montando cortes comparativos...</div>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3 id="living-trend-title">Trayectoria principal</h3>
+            <p id="living-trend-copy">Serie central para entender la tendencia del módulo sin perder el contexto del último corte.</p>
+            <div id="living-trend-chart" class="svg-chart">
+              <div class="loading-block">Dibujando la trayectoria principal...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3 id="living-extremes-title">Picos y rarezas</h3>
+            <p id="living-extremes-copy">Lecturas de apoyo para separar mejora media, presión persistente y desviaciones territoriales fuertes.</p>
+            <div id="living-extremes" class="historical-extremes">
+              <div class="loading-block">Calculando picos y rarezas...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="living-detalle" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p id="living-detail-title" class="section-title">Detalle</p>
+          </div>
+          <p id="living-detail-summary" class="section-summary">
+            La matriz y el ranking muestran dónde se concentra hoy la presión principal del módulo.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3 id="living-detail-grid-title">Matriz principal</h3>
+            <p id="living-detail-grid-copy">Vista comparada de las unidades más relevantes del módulo en el último corte disponible.</p>
+            <div id="living-detail-grid" class="heatmap-wrap">
+              <div class="loading-block">Montando la matriz principal...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3 id="living-detail-ranking-title">Ranking principal</h3>
+            <p id="living-detail-ranking-copy">Ordenación de las unidades con más peso o con más tensión relativa en el último corte.</p>
+            <div id="living-detail-ranking" class="bars">
+              <div class="loading-block">Ordenando el ranking principal...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="living-ejes" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p id="living-axis-title" class="section-title">Ejes clave</p>
+          </div>
+          <p id="living-axis-summary" class="section-summary">
+            Aquí se condensan los componentes o dimensiones que mejor explican la lectura del submódulo.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3 id="living-axis-ranking-title">Dimensiones líderes</h3>
+            <p id="living-axis-ranking-copy">Ranking de componentes que más pesan o más cambian dentro del bloque analizado.</p>
+            <div id="living-axis-ranking" class="bars">
+              <div class="loading-block">Ordenando dimensiones líderes...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3 id="living-axis-cards-title">Claves de lectura</h3>
+            <p id="living-axis-cards-copy">Tarjetas para seguir patrones estructurales y de composición que no se ven a simple vista.</p>
+            <div id="living-axis-cards" class="pattern-grid">
+              <div class="loading-block">Resumiendo claves de lectura...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="living-metodo" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Método</p>
+          </div>
+          <p id="living-method-summary" class="section-summary">
+            Esta pieza usa únicamente la API JSON oficial del INE y adapta la lectura visual al tipo de serie disponible en cada operación.
+          </p>
+        </div>
+
+        <div id="living-method" class="method-grid">
+          <article class="method-card"><div class="loading-block">Documentando método y fuentes oficiales...</div></article>
+        </div>
+      </section>
+    </div>
+
+    <div id="services-dashboard-view" class="module-view" hidden>
+      <nav class="tabs-wrap fade-in" aria-label="Secciones del módulo Servicios">
+        <button class="tab-link" type="button" data-scroll-target="services-senales">Señales</button>
+        <button class="tab-link" type="button" data-scroll-target="services-historico">Comparativa</button>
+        <button class="tab-link" type="button" data-scroll-target="services-detalle">Detalle</button>
+        <button class="tab-link" type="button" data-scroll-target="services-ejes">Ejes</button>
+        <button class="tab-link" type="button" data-scroll-target="services-metodo">Método</button>
+      </nav>
+
+      <section id="services-senales" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Señales automáticas</p>
+          </div>
+          <p id="services-signals-summary" class="section-summary">
+            Señales calculadas sobre el último corte oficial del INE para detectar aceleraciones, frenazos y desacoples en el sector servicios.
+          </p>
+        </div>
+
+        <div class="cards" id="services-signal-cards">
+          <article class="card"><div class="loading-block">Leyendo tablas oficiales del INE...</div></article>
+          <article class="card"><div class="loading-block">Buscando rarezas y cambios relevantes...</div></article>
+          <article class="card"><div class="loading-block">Midiendo comparativas históricas...</div></article>
+          <article class="card"><div class="loading-block">Preparando una lectura resumida...</div></article>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3>Lectura automática</h3>
+            <p id="services-insights-copy">Resumen narrativo del patrón dominante, sus contraejemplos y el contexto real del último dato oficial.</p>
+            <div id="services-insights" class="insights">
+              <div class="loading-block">Redactando lectura automática...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3>Señales complementarias</h3>
+            <p id="services-patterns-copy">Tarjetas de apoyo para no perder de vista los cambios menos evidentes del conjunto.</p>
+            <div id="services-pattern-cards" class="pattern-grid">
+              <div class="loading-block">Preparando señales complementarias...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="services-historico" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Comparativa</p>
+          </div>
+          <p id="services-comparison-summary" class="section-summary">
+            El foco de esta sección es situar el dato actual frente a referencias homogéneas a 5, 10 y 15 años cuando el histórico oficial llega.
+          </p>
+        </div>
+
+        <div id="services-comparison" class="comparison-stack">
+          <div class="loading-block">Montando cortes comparativos...</div>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3 id="services-trend-title">Trayectoria principal</h3>
+            <p id="services-trend-copy">Serie central para entender la tendencia del módulo sin perder el contexto del último corte.</p>
+            <div id="services-trend-chart" class="svg-chart">
+              <div class="loading-block">Dibujando la trayectoria principal...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3 id="services-extremes-title">Picos y rarezas</h3>
+            <p id="services-extremes-copy">Lecturas de apoyo para separar mejora media, presión persistente y desviaciones territoriales fuertes.</p>
+            <div id="services-extremes" class="historical-extremes">
+              <div class="loading-block">Calculando picos y rarezas...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="services-detalle" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p id="services-detail-title" class="section-title">Detalle</p>
+          </div>
+          <p id="services-detail-summary" class="section-summary">
+            La matriz y el ranking muestran dónde se concentra hoy la presión principal del módulo.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3 id="services-detail-grid-title">Matriz principal</h3>
+            <p id="services-detail-grid-copy">Vista comparada de las unidades más relevantes del módulo en el último corte disponible.</p>
+            <div id="services-detail-grid" class="heatmap-wrap">
+              <div class="loading-block">Montando la matriz principal...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3 id="services-detail-ranking-title">Ranking principal</h3>
+            <p id="services-detail-ranking-copy">Ordenación de las unidades con más peso o con más tensión relativa en el último corte.</p>
+            <div id="services-detail-ranking" class="bars">
+              <div class="loading-block">Ordenando el ranking principal...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="services-ejes" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p id="services-axis-title" class="section-title">Ejes clave</p>
+          </div>
+          <p id="services-axis-summary" class="section-summary">
+            Aquí se condensan los componentes o dimensiones que mejor explican la lectura del submódulo.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3 id="services-axis-ranking-title">Dimensiones líderes</h3>
+            <p id="services-axis-ranking-copy">Ranking de componentes que más pesan o más cambian dentro del bloque analizado.</p>
+            <div id="services-axis-ranking" class="bars">
+              <div class="loading-block">Ordenando dimensiones líderes...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3 id="services-axis-cards-title">Claves de lectura</h3>
+            <p id="services-axis-cards-copy">Tarjetas para seguir patrones estructurales y de composición que no se ven a simple vista.</p>
+            <div id="services-axis-cards" class="pattern-grid">
+              <div class="loading-block">Resumiendo claves de lectura...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="services-metodo" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Método</p>
+          </div>
+          <p id="services-method-summary" class="section-summary">
+            Esta pieza usa únicamente la API JSON oficial del INE y adapta la lectura visual al tipo de serie disponible en cada operación.
+          </p>
+        </div>
+
+        <div id="services-method" class="method-grid">
+          <article class="method-card"><div class="loading-block">Documentando método y fuentes oficiales...</div></article>
+        </div>
+      </section>
+    </div>
+
+    <div id="health-dashboard-view" class="module-view" hidden>
+      <nav class="tabs-wrap fade-in" aria-label="Secciones del módulo Salud">
+        <button class="tab-link" type="button" data-scroll-target="health-senales">Señales</button>
+        <button class="tab-link" type="button" data-scroll-target="health-historico">Comparativa</button>
+        <button class="tab-link" type="button" data-scroll-target="health-detalle">Detalle</button>
+        <button class="tab-link" type="button" data-scroll-target="health-ejes">Ejes</button>
+        <button class="tab-link" type="button" data-scroll-target="health-metodo">Método</button>
+      </nav>
+
+      <section id="health-senales" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Señales automáticas</p>
+          </div>
+          <p id="health-signals-summary" class="section-summary">
+            Señales calculadas sobre el último corte oficial del INE para detectar mejoras, brechas por sexo y diferencias territoriales en salud.
+          </p>
+        </div>
+
+        <div class="cards" id="health-signal-cards">
+          <article class="card"><div class="loading-block">Leyendo tablas oficiales del INE...</div></article>
+          <article class="card"><div class="loading-block">Buscando rarezas y cambios relevantes...</div></article>
+          <article class="card"><div class="loading-block">Midiendo comparativas históricas...</div></article>
+          <article class="card"><div class="loading-block">Preparando una lectura resumida...</div></article>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3>Lectura automática</h3>
+            <p id="health-insights-copy">Resumen narrativo del patrón dominante, sus contrastes territoriales y el contexto del último dato oficial.</p>
+            <div id="health-insights" class="insights">
+              <div class="loading-block">Redactando lectura automática...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3>Señales complementarias</h3>
+            <p id="health-patterns-copy">Tarjetas de apoyo para seguir rezagos territoriales, brechas por sexo y rarezas en mortalidad infantil.</p>
+            <div id="health-pattern-cards" class="pattern-grid">
+              <div class="loading-block">Preparando señales complementarias...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="health-historico" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Comparativa</p>
+          </div>
+          <p id="health-comparison-summary" class="section-summary">
+            El foco de esta sección es situar el dato actual frente a referencias homogéneas a 5, 10 y 15 años cuando el histórico oficial llega.
+          </p>
+        </div>
+
+        <div id="health-comparison" class="comparison-stack">
+          <div class="loading-block">Montando cortes comparativos...</div>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3 id="health-trend-title">Trayectoria principal</h3>
+            <p id="health-trend-copy">Serie central para entender la tendencia del módulo sin perder el contexto del último corte.</p>
+            <div id="health-trend-chart" class="svg-chart">
+              <div class="loading-block">Dibujando la trayectoria principal...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3 id="health-extremes-title">Picos y rarezas</h3>
+            <p id="health-extremes-copy">Lecturas de apoyo para separar mejora media, rezagos persistentes y desviaciones territoriales fuertes.</p>
+            <div id="health-extremes" class="historical-extremes">
+              <div class="loading-block">Calculando picos y rarezas...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="health-detalle" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p id="health-detail-title" class="section-title">Detalle</p>
+          </div>
+          <p id="health-detail-summary" class="section-summary">
+            La matriz y el ranking muestran dónde se concentra hoy la señal principal del módulo.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3 id="health-detail-grid-title">Matriz principal</h3>
+            <p id="health-detail-grid-copy">Vista comparada de los territorios más relevantes del módulo en el último corte disponible.</p>
+            <div id="health-detail-grid" class="heatmap-wrap">
+              <div class="loading-block">Montando la matriz principal...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3 id="health-detail-ranking-title">Ranking principal</h3>
+            <p id="health-detail-ranking-copy">Ordenación de los territorios con mejor resultado relativo en el último corte.</p>
+            <div id="health-detail-ranking" class="bars">
+              <div class="loading-block">Ordenando el ranking principal...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="health-ejes" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p id="health-axis-title" class="section-title">Ejes clave</p>
+          </div>
+          <p id="health-axis-summary" class="section-summary">
+            Aquí se condensan las dimensiones que mejor explican la lectura del submódulo.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3 id="health-axis-ranking-title">Dimensiones líderes</h3>
+            <p id="health-axis-ranking-copy">Ranking de territorios donde la brecha por sexo o la mejora acumulada destacan más.</p>
+            <div id="health-axis-ranking" class="bars">
+              <div class="loading-block">Ordenando dimensiones líderes...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3 id="health-axis-cards-title">Claves de lectura</h3>
+            <p id="health-axis-cards-copy">Tarjetas para seguir patrones estructurales y señales sanitarias que no se ven a simple vista.</p>
+            <div id="health-axis-cards" class="pattern-grid">
+              <div class="loading-block">Resumiendo claves de lectura...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="health-metodo" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Método</p>
+          </div>
+          <p id="health-method-summary" class="section-summary">
+            Esta pieza usa únicamente la API JSON oficial del INE y adapta la lectura visual al tipo de serie disponible en cada operación.
+          </p>
+        </div>
+
+        <div id="health-method" class="method-grid">
+          <article class="method-card"><div class="loading-block">Documentando método y fuentes oficiales...</div></article>
+        </div>
+      </section>
+    </div>
+
+    <div id="experimental-dashboard-view" class="module-view" hidden>
+      <nav class="tabs-wrap fade-in" aria-label="Secciones del módulo Estadísticas experimentales">
+        <button class="tab-link" type="button" data-scroll-target="experimental-senales">Señales</button>
+        <button class="tab-link" type="button" data-scroll-target="experimental-historico">Comparativa</button>
+        <button class="tab-link" type="button" data-scroll-target="experimental-detalle">Detalle</button>
+        <button class="tab-link" type="button" data-scroll-target="experimental-ejes">Ejes</button>
+        <button class="tab-link" type="button" data-scroll-target="experimental-metodo">Método</button>
+      </nav>
+
+      <section id="experimental-senales" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Señales automáticas</p>
+          </div>
+          <p id="experimental-signals-summary" class="section-summary">
+            Señales calculadas sobre la operación experimental de viviendas turísticas del INE para detectar concentración territorial, expansión y densidad de oferta.
+          </p>
+        </div>
+
+        <div class="cards" id="experimental-signal-cards">
+          <article class="card"><div class="loading-block">Leyendo tablas oficiales del INE...</div></article>
+          <article class="card"><div class="loading-block">Buscando cambios relevantes...</div></article>
+          <article class="card"><div class="loading-block">Midiendo comparativas homogéneas...</div></article>
+          <article class="card"><div class="loading-block">Preparando una lectura resumida...</div></article>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3>Lectura automática</h3>
+            <p id="experimental-insights-copy">Resumen narrativo del patrón dominante, sus contrastes territoriales y el contexto del último dato experimental disponible.</p>
+            <div id="experimental-insights" class="insights">
+              <div class="loading-block">Redactando lectura automática...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3>Señales complementarias</h3>
+            <p id="experimental-patterns-copy">Tarjetas de apoyo para seguir concentración, densidad de plazas y cambios del stock experimental entre territorios.</p>
+            <div id="experimental-pattern-cards" class="pattern-grid">
+              <div class="loading-block">Preparando señales complementarias...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="experimental-historico" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Comparativa</p>
+          </div>
+          <p id="experimental-comparison-summary" class="section-summary">
+            La comparación usa horizontes de 12, 24 y 36 meses para separar estacionalidad, rebote reciente y cambio acumulado dentro de una serie experimental corta.
+          </p>
+        </div>
+
+        <div id="experimental-comparison" class="comparison-stack">
+          <div class="loading-block">Montando cortes comparativos...</div>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3 id="experimental-trend-title">Trayectoria principal</h3>
+            <p id="experimental-trend-copy">Serie central para seguir el peso de la vivienda turística sobre el parque residencial en España y en los territorios que más concentran la oferta.</p>
+            <div id="experimental-trend-chart" class="svg-chart">
+              <div class="loading-block">Dibujando la trayectoria principal...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3 id="experimental-extremes-title">Picos y rarezas</h3>
+            <p id="experimental-extremes-copy">Lecturas de apoyo para separar territorios con más presión turística residencial de aquellos donde el ajuste o la expansión son más intensos.</p>
+            <div id="experimental-extremes" class="historical-extremes">
+              <div class="loading-block">Calculando picos y rarezas...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="experimental-detalle" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p id="experimental-detail-title" class="section-title">Detalle</p>
+          </div>
+          <p id="experimental-detail-summary" class="section-summary">
+            La matriz y el ranking muestran dónde se concentra hoy la presión principal de la oferta turística residencial.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3 id="experimental-detail-grid-title">Matriz principal</h3>
+            <p id="experimental-detail-grid-copy">Vista comparada de los territorios más relevantes del módulo en el último corte disponible.</p>
+            <div id="experimental-detail-grid" class="heatmap-wrap">
+              <div class="loading-block">Montando la matriz principal...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3 id="experimental-detail-ranking-title">Ranking principal</h3>
+            <p id="experimental-detail-ranking-copy">Ordenación de los territorios con mayor peso de vivienda turística sobre el parque residencial.</p>
+            <div id="experimental-detail-ranking" class="bars">
+              <div class="loading-block">Ordenando el ranking principal...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="experimental-ejes" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p id="experimental-axis-title" class="section-title">Ejes clave</p>
+          </div>
+          <p id="experimental-axis-summary" class="section-summary">
+            Aquí se condensan densidad, intensidad de uso y cambios recientes del stock experimental por territorio.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3 id="experimental-axis-ranking-title">Mayor densidad de plazas</h3>
+            <p id="experimental-axis-ranking-copy">Ranking de territorios donde cada vivienda turística concentra más plazas ofertadas.</p>
+            <div id="experimental-axis-ranking" class="bars">
+              <div class="loading-block">Ordenando dimensiones líderes...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3 id="experimental-axis-cards-title">Claves de lectura</h3>
+            <p id="experimental-axis-cards-copy">Tarjetas para seguir presión residencial, densidad de plazas y territorios donde el stock se mueve más.</p>
+            <div id="experimental-axis-cards" class="pattern-grid">
+              <div class="loading-block">Resumiendo claves de lectura...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="experimental-metodo" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Método</p>
+          </div>
+          <p id="experimental-method-summary" class="section-summary">
+            Esta pieza usa únicamente la API JSON oficial del INE y adapta la lectura visual al tipo de serie disponible en cada operación.
+          </p>
+        </div>
+
+        <div id="experimental-method" class="method-grid">
+          <article class="method-card"><div class="loading-block">Documentando método y fuentes oficiales...</div></article>
+        </div>
+      </section>
+    </div>
+
+    <div id="covid-dashboard-view" class="module-view" hidden>
+      <nav class="tabs-wrap fade-in" aria-label="Secciones del módulo Covid-19">
+        <button class="tab-link" type="button" data-scroll-target="covid-senales">Señales</button>
+        <button class="tab-link" type="button" data-scroll-target="covid-historico">Comparativa</button>
+        <button class="tab-link" type="button" data-scroll-target="covid-detalle">Detalle</button>
+        <button class="tab-link" type="button" data-scroll-target="covid-ejes">Ejes</button>
+        <button class="tab-link" type="button" data-scroll-target="covid-metodo">Método</button>
+      </nav>
+
+      <section id="covid-senales" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Señales automáticas</p>
+          </div>
+          <p id="covid-signals-summary" class="section-summary">
+            Señales calculadas sobre la operación experimental de movilidad COVID19 del INE para medir confinamiento, recuperación y brecha frente al punto prepandemia.
+          </p>
+        </div>
+
+        <div class="cards" id="covid-signal-cards">
+          <article class="card"><div class="loading-block">Leyendo tablas oficiales del INE...</div></article>
+          <article class="card"><div class="loading-block">Buscando mínimos y rebotes...</div></article>
+          <article class="card"><div class="loading-block">Midiendo comparativas prepandemia...</div></article>
+          <article class="card"><div class="loading-block">Preparando una lectura resumida...</div></article>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3>Lectura automática</h3>
+            <p id="covid-insights-copy">Resumen narrativo del patrón dominante: desplome del confinamiento, recuperación posterior y diferencias territoriales al cierre de 2021.</p>
+            <div id="covid-insights" class="insights">
+              <div class="loading-block">Redactando lectura automática...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3>Señales complementarias</h3>
+            <p id="covid-patterns-copy">Tarjetas de apoyo para seguir recuperación, rezagos y distancias persistentes frente al nivel prepandemia.</p>
+            <div id="covid-pattern-cards" class="pattern-grid">
+              <div class="loading-block">Preparando señales complementarias...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="covid-historico" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Comparativa</p>
+          </div>
+          <p id="covid-comparison-summary" class="section-summary">
+            La comparación usa tres referencias fijas: el punto prepandemia del 18 de noviembre de 2019, el mínimo observado durante la pandemia y el último dato del 28 de diciembre de 2021.
+          </p>
+        </div>
+
+        <div id="covid-comparison" class="comparison-stack">
+          <div class="loading-block">Montando cortes comparativos...</div>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3 id="covid-trend-title">Trayectoria principal</h3>
+            <p id="covid-trend-copy">Serie diaria para seguir el colapso de movilidad desde marzo de 2020 y la recuperación parcial posterior en España y en los territorios más extremos al cierre.</p>
+            <div id="covid-trend-chart" class="svg-chart">
+              <div class="loading-block">Dibujando la trayectoria principal...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3 id="covid-extremes-title">Picos y rarezas</h3>
+            <p id="covid-extremes-copy">Lecturas de apoyo para separar territorios que recuperaron más movilidad de aquellos que llegaron a diciembre de 2021 todavía lejos del punto prepandemia.</p>
+            <div id="covid-extremes" class="historical-extremes">
+              <div class="loading-block">Calculando picos y rarezas...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="covid-detalle" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p id="covid-detail-title" class="section-title">Detalle</p>
+          </div>
+          <p id="covid-detail-summary" class="section-summary">
+            La matriz y el ranking muestran dónde cerró 2021 la movilidad más alta, más baja o más alejada del punto prepandemia.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3 id="covid-detail-grid-title">Matriz principal</h3>
+            <p id="covid-detail-grid-copy">Vista comparada del último nivel de movilidad, el mínimo pandémico, la recuperación acumulada y la población de referencia.</p>
+            <div id="covid-detail-grid" class="heatmap-wrap">
+              <div class="loading-block">Montando la matriz principal...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3 id="covid-detail-ranking-title">Ranking principal</h3>
+            <p id="covid-detail-ranking-copy">Ordenación de los territorios con mayor porcentaje de población que sale del área al cierre de diciembre de 2021.</p>
+            <div id="covid-detail-ranking" class="bars">
+              <div class="loading-block">Ordenando el ranking principal...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="covid-ejes" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p id="covid-axis-title" class="section-title">Ejes clave</p>
+          </div>
+          <p id="covid-axis-summary" class="section-summary">
+            Aquí se condensan recuperación desde el mínimo y distancia final frente al punto prepandemia para separar territorios más normalizados de los más rezagados.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3 id="covid-axis-ranking-title">Mayor recuperación desde el mínimo</h3>
+            <p id="covid-axis-ranking-copy">Ranking de territorios donde la movilidad repuntó más desde su punto más bajo observado durante la pandemia.</p>
+            <div id="covid-axis-ranking" class="bars">
+              <div class="loading-block">Ordenando dimensiones líderes...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3 id="covid-axis-cards-title">Claves de lectura</h3>
+            <p id="covid-axis-cards-copy">Tarjetas para seguir recuperación, cercanía al nivel prepandemia y rezagos persistentes a finales de 2021.</p>
+            <div id="covid-axis-cards" class="pattern-grid">
+              <div class="loading-block">Resumiendo claves de lectura...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="covid-metodo" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Método</p>
+          </div>
+          <p id="covid-method-summary" class="section-summary">
+            Esta pieza usa únicamente la API JSON oficial del INE y adapta la lectura visual al tipo de serie disponible en cada operación.
+          </p>
+        </div>
+
+        <div id="covid-method" class="method-grid">
+          <article class="method-card"><div class="loading-block">Documentando método y fuentes oficiales...</div></article>
+        </div>
+      </section>
+    </div>
+
+    <div id="classifications-dashboard-view" class="module-view" hidden>
+      <nav class="tabs-wrap fade-in" aria-label="Secciones del módulo Clasificaciones nacionales">
+        <button class="tab-link" type="button" data-scroll-target="classifications-senales">Señales</button>
+        <button class="tab-link" type="button" data-scroll-target="classifications-catalogo">Catálogo</button>
+        <button class="tab-link" type="button" data-scroll-target="classifications-herramientas">Herramientas</button>
+        <button class="tab-link" type="button" data-scroll-target="classifications-metodo">Método</button>
+      </nav>
+
+      <section id="classifications-senales" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Señales automáticas</p>
+          </div>
+          <p id="classifications-signals-summary" class="section-summary">
+            Señales rápidas para identificar qué clasificación usar según la unidad estadística que quieras normalizar.
+          </p>
+        </div>
+
+        <div class="cards" id="classifications-signal-cards">
+          <article class="card"><div class="loading-block">Montando las referencias visibles del INE...</div></article>
+          <article class="card"><div class="loading-block">Leyendo versiones y alcances oficiales...</div></article>
+          <article class="card"><div class="loading-block">Ordenando el mapa de clasificaciones...</div></article>
+          <article class="card"><div class="loading-block">Preparando herramientas oficiales...</div></article>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3>Lectura automática</h3>
+            <p id="classifications-insights-copy">Lectura automática del mapa oficial de clasificaciones nacionales del INE y de las herramientas que resuelven consultas, correspondencias y codificación.</p>
+            <div id="classifications-insights" class="insights">
+              <div class="loading-block">Resumiendo qué clasifica cada pieza...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3 id="classifications-tools-title">Herramientas oficiales</h3>
+            <p id="classifications-tools-copy">GESCLA y AYUDACOD cubren consulta, correspondencias y ayuda a la codificación sin salir del ecosistema oficial del INE.</p>
+            <div id="classifications-tool-cards" class="pattern-grid">
+              <div class="loading-block">Preparando herramientas oficiales y correspondencias...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="classifications-catalogo" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Catálogo troncal</p>
+          </div>
+          <p id="classifications-catalog-summary" class="section-summary">
+            Cada ficha resume objeto de clasificación, versión visible, alineación externa y uso típico para evitar mezclar nomenclaturas distintas.
+          </p>
+        </div>
+
+        <div id="classifications-catalog" class="comparison-stack">
+          <div class="loading-block">Ordenando el catálogo troncal...</div>
+        </div>
+      </section>
+
+      <section id="classifications-herramientas" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Aplicación práctica</p>
+          </div>
+          <p id="classifications-usage-summary" class="section-summary">
+            Estas pautas sirven para decidir rápido qué referencia usar en integraciones, limpiezas, etiquetado de microdatos o documentación metodológica.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3 id="classifications-usage-title">Cuándo usar cada una</h3>
+            <p id="classifications-usage-copy">La clave es elegir la clasificación por la unidad que quieres codificar, no por el dominio estadístico donde termina usándose.</p>
+            <div id="classifications-usage-insights" class="insights">
+              <div class="loading-block">Escribiendo pautas de uso...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3 id="classifications-links-title">Accesos directos</h3>
+            <p id="classifications-links-copy">Desde aquí puedes saltar a la categoría base, a cada ficha oficial y a las aplicaciones de consulta y codificación del INE.</p>
+            <div id="classifications-links" class="source-list">
+              <div class="loading-block">Montando accesos directos...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="classifications-metodo" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Método</p>
+          </div>
+          <p id="classifications-method-summary" class="section-summary">
+            La pieza usa únicamente páginas oficiales del INE y mantiene una lectura de referencia documental, no analítica ni temporal.
+          </p>
+        </div>
+
+        <div id="classifications-method" class="method-grid">
+          <article class="method-card"><div class="loading-block">Documentando alcance y fuentes oficiales...</div></article>
+        </div>
+      </section>
+    </div>
+
+    <div id="territorial-dashboard-view" class="module-view" hidden>
+      <nav class="tabs-wrap fade-in" aria-label="Secciones del módulo Estadísticas territoriales">
+        <button class="tab-link" type="button" data-scroll-target="territorial-senales">Señales</button>
+        <button class="tab-link" type="button" data-scroll-target="territorial-temas">Temas</button>
+        <button class="tab-link" type="button" data-scroll-target="territorial-uso">Uso</button>
+        <button class="tab-link" type="button" data-scroll-target="territorial-metodo">Método</button>
+      </nav>
+
+      <section id="territorial-senales" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Señales automáticas</p>
+          </div>
+          <p id="territorial-signals-summary" class="section-summary">
+            Señales rápidas para entender qué cubre la aplicación territorial del INE, qué niveles geográficos expone y qué cortes recientes aparecen en sus capítulos verificados.
+          </p>
+        </div>
+
+        <div class="cards" id="territorial-signal-cards">
+          <article class="card"><div class="loading-block">Montando el mapa general de la aplicación territorial...</div></article>
+          <article class="card"><div class="loading-block">Leyendo niveles geográficos y modos de vista...</div></article>
+          <article class="card"><div class="loading-block">Ordenando capítulos visibles...</div></article>
+          <article class="card"><div class="loading-block">Buscando los cortes más recientes verificados...</div></article>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3>Lectura automática</h3>
+            <p id="territorial-insights-copy">Lectura automática del producto territorial del INE: qué lo hace distinto del resto del observatorio, cómo se navega y qué capítulos muestran actividad visible o actualización en curso.</p>
+            <div id="territorial-insights" class="insights">
+              <div class="loading-block">Resumiendo la lógica territorial del producto...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3 id="territorial-tools-title">Vistas y navegación</h3>
+            <p id="territorial-tools-copy">La aplicación combina mapa, gráficos, tabla, selección temática y descarga directa para explorar indicadores territoriales sin rehacer búsquedas operación por operación.</p>
+            <div id="territorial-tool-cards" class="pattern-grid">
+              <div class="loading-block">Preparando vistas, niveles y navegación...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="territorial-temas" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Temas visibles</p>
+          </div>
+          <p id="territorial-catalog-summary" class="section-summary">
+            Cada ficha resume un tema visible en la aplicación territorial, su estado observado y algunos indicadores o cortes comprobados en esta iteración.
+          </p>
+        </div>
+
+        <div id="territorial-catalog" class="comparison-stack">
+          <div class="loading-block">Ordenando los temas territoriales verificados...</div>
+        </div>
+      </section>
+
+      <section id="territorial-uso" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Uso práctico</p>
+          </div>
+          <p id="territorial-usage-summary" class="section-summary">
+            Estas pautas sirven para decidir cuándo entrar por la aplicación territorial en lugar de por un submódulo específico del observatorio.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3 id="territorial-usage-title">Cómo usarla bien</h3>
+            <p id="territorial-usage-copy">La mejor entrada no es la operación aislada, sino el cruce entre tema, nivel geográfico y modo de vista que necesitas para comparar territorios.</p>
+            <div id="territorial-usage-insights" class="insights">
+              <div class="loading-block">Escribiendo pautas de uso...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3 id="territorial-links-title">Accesos directos</h3>
+            <p id="territorial-links-copy">Desde aquí puedes abrir el índice general y los capítulos territoriales que sí he verificado de forma directa en esta iteración.</p>
+            <div id="territorial-links" class="source-list">
+              <div class="loading-block">Montando accesos directos...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="territorial-metodo" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Método</p>
+          </div>
+          <p id="territorial-method-summary" class="section-summary">
+            La pieza usa únicamente páginas oficiales del INE ya publicadas y mantiene una lectura de orientación documental sobre la aplicación territorial.
+          </p>
+        </div>
+
+        <div id="territorial-method" class="method-grid">
+          <article class="method-card"><div class="loading-block">Documentando alcance y fuentes oficiales...</div></article>
+        </div>
+      </section>
+    </div>
+
+    <div id="european-dashboard-view" class="module-view" hidden>
+      <nav class="tabs-wrap fade-in" aria-label="Secciones del módulo Información estadística europea">
+        <button class="tab-link" type="button" data-scroll-target="europe-senales">Señales</button>
+        <button class="tab-link" type="button" data-scroll-target="europe-acceso">Acceso</button>
+        <button class="tab-link" type="button" data-scroll-target="europe-uso">Uso</button>
+        <button class="tab-link" type="button" data-scroll-target="europe-metodo">Método</button>
+      </nav>
+
+      <section id="europe-senales" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Señales automáticas</p>
+          </div>
+          <p id="europe-signals-summary" class="section-summary">
+            Señales rápidas para entender cuántos contenidos destacados ofrece el INE en esta puerta europea, cómo se accede a Eurostat y qué piezas institucionales conviene tener a mano.
+          </p>
+        </div>
+
+        <div class="cards" id="europe-signal-cards">
+          <article class="card"><div class="loading-block">Montando la puerta europea del INE...</div></article>
+          <article class="card"><div class="loading-block">Leyendo accesos y servicios clave...</div></article>
+          <article class="card"><div class="loading-block">Ordenando publicaciones y actualidad...</div></article>
+          <article class="card"><div class="loading-block">Resumiendo marco jurídico y red institucional...</div></article>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3>Lectura automática</h3>
+            <p id="europe-insights-copy">Lectura automática de la sección europea del INE: qué curación hace en español, dónde empieza la búsqueda de datos y qué soportes ayudan a navegar el sistema estadístico europeo.</p>
+            <div id="europe-insights" class="insights">
+              <div class="loading-block">Resumiendo acceso, soporte y gobernanza...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3 id="europe-tools-title">Acceso y soporte</h3>
+            <p id="europe-tools-copy">Eurostat aporta base de datos, calendario y guías; el INE añade acceso en español, soporte ESDS y contexto sobre el marco jurídico y la red institucional.</p>
+            <div id="europe-tool-cards" class="pattern-grid">
+              <div class="loading-block">Preparando Eurostat, base de datos y servicios de apoyo...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="europe-acceso" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Piezas clave</p>
+          </div>
+          <p id="europe-catalog-summary" class="section-summary">
+            Cada ficha resume una pieza clave del acceso europeo: portal curado, datos, ayuda, red de oficinas, marco jurídico y compromiso de calidad.
+          </p>
+        </div>
+
+        <div id="europe-catalog" class="comparison-stack">
+          <div class="loading-block">Ordenando piezas clave del ecosistema europeo...</div>
+        </div>
+      </section>
+
+      <section id="europe-uso" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Uso práctico</p>
+          </div>
+          <p id="europe-usage-summary" class="section-summary">
+            Estas pautas sirven para decidir cuándo entrar por el INE, cuándo saltar a Eurostat y cuándo apoyarte en soporte, normativa o guías metodológicas.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3 id="europe-usage-title">Cómo usarla bien</h3>
+            <p id="europe-usage-copy">La mejor secuencia suele ser empezar por la puerta del INE si necesitas contexto en español y pasar a Eurostat cuando ya sabes qué base, calendario o guía necesitas.</p>
+            <div id="europe-usage-insights" class="insights">
+              <div class="loading-block">Escribiendo pautas de uso...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3 id="europe-links-title">Accesos directos</h3>
+            <p id="europe-links-copy">Desde aquí puedes abrir la curación del INE, las páginas de servicio y los puntos de entrada principales de Eurostat y del SEE.</p>
+            <div id="europe-links" class="source-list">
+              <div class="loading-block">Montando accesos directos...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="europe-metodo" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Método</p>
+          </div>
+          <p id="europe-method-summary" class="section-summary">
+            La pieza usa exclusivamente páginas oficiales del INE y de Eurostat ya publicadas y mantiene una lectura documental de acceso y gobernanza.
+          </p>
+        </div>
+
+        <div id="europe-method" class="method-grid">
+          <article class="method-card"><div class="loading-block">Documentando alcance y fuentes oficiales...</div></article>
+        </div>
+      </section>
+    </div>
+
+    <div id="ods-dashboard-view" class="module-view" hidden>
+      <nav class="tabs-wrap fade-in" aria-label="Secciones del módulo ODS Agenda 2030">
+        <button class="tab-link" type="button" data-scroll-target="ods-senales">Señales</button>
+        <button class="tab-link" type="button" data-scroll-target="ods-piezas">Piezas</button>
+        <button class="tab-link" type="button" data-scroll-target="ods-uso">Uso</button>
+        <button class="tab-link" type="button" data-scroll-target="ods-metodo">Método</button>
+      </nav>
+
+      <section id="ods-senales" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Señales automáticas</p>
+          </div>
+          <p id="ods-signals-summary" class="section-summary">
+            Señales rápidas para entender el tamaño del marco ODS, la cobertura publicada por el INE y la diferencia entre el marco mundial, la selección europea y la plataforma nacional.
+          </p>
+        </div>
+
+        <div class="cards" id="ods-signal-cards">
+          <article class="card"><div class="loading-block">Montando la puerta ODS del INE...</div></article>
+          <article class="card"><div class="loading-block">Leyendo objetivos, metas y cobertura...</div></article>
+          <article class="card"><div class="loading-block">Ordenando la medición del progreso 2025...</div></article>
+          <article class="card"><div class="loading-block">Resumiendo marco global y europeo...</div></article>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3>Lectura automática</h3>
+            <p id="ods-insights-copy">Lectura automática del bloque ODS del INE: qué se puede seguir en la plataforma, dónde mirar el progreso agregado y cómo pasar del resumen institucional al indicador individual.</p>
+            <div id="ods-insights" class="insights">
+              <div class="loading-block">Resumiendo marco, cobertura y progreso agregado...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3 id="ods-tools-title">Piezas de acceso</h3>
+            <p id="ods-tools-copy">La plataforma combina portada por objetivos, contexto metodológico, informe de progreso, páginas por objetivo y fichas individuales con descarga y metadatos.</p>
+            <div id="ods-tool-cards" class="pattern-grid">
+              <div class="loading-block">Preparando portada, informe y fichas de indicador...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="ods-piezas" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Piezas clave</p>
+          </div>
+          <p id="ods-catalog-summary" class="section-summary">
+            Cada ficha resume una pieza clave del ecosistema ODS del INE: plataforma, metodología, informe agregado, página de objetivo y ficha de indicador.
+          </p>
+        </div>
+
+        <div id="ods-catalog" class="comparison-stack">
+          <div class="loading-block">Ordenando las piezas clave del ecosistema ODS...</div>
+        </div>
+      </section>
+
+      <section id="ods-uso" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Uso práctico</p>
+          </div>
+          <p id="ods-usage-summary" class="section-summary">
+            Estas pautas sirven para entrar por la página correcta según necesites contexto general, progreso agregado o detalle puntual de un indicador.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3 id="ods-usage-title">Cómo usarla bien</h3>
+            <p id="ods-usage-copy">La mejor secuencia suele ser empezar por la portada ODS, bajar al informe 2025 para lectura agregada y terminar en la ficha individual cuando ya necesitas serie, desgloses o metadatos.</p>
+            <div id="ods-usage-insights" class="insights">
+              <div class="loading-block">Escribiendo pautas de uso...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3 id="ods-links-title">Accesos directos</h3>
+            <p id="ods-links-copy">Desde aquí puedes abrir la portada ODS del INE, su contexto metodológico, el informe 2025 y ejemplos reales de navegación por objetivo e indicador.</p>
+            <div id="ods-links" class="source-list">
+              <div class="loading-block">Montando accesos directos...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="ods-metodo" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Método</p>
+          </div>
+          <p id="ods-method-summary" class="section-summary">
+            La pieza usa exclusivamente páginas oficiales del INE ya publicadas y mantiene una lectura híbrida: portal documental más síntesis cuantitativa del seguimiento ODS.
+          </p>
+        </div>
+
+        <div id="ods-method" class="method-grid">
+          <article class="method-card"><div class="loading-block">Documentando alcance y fuentes oficiales...</div></article>
+        </div>
+      </section>
+    </div>
+
+    <div id="fmi-dashboard-view" class="module-view" hidden>
+      <nav class="tabs-wrap fade-in" aria-label="Secciones del módulo Indicadores económicos FMI">
+        <button class="tab-link" type="button" data-scroll-target="fmi-senales">Señales</button>
+        <button class="tab-link" type="button" data-scroll-target="fmi-sectores">Sectores</button>
+        <button class="tab-link" type="button" data-scroll-target="fmi-uso">Uso</button>
+        <button class="tab-link" type="button" data-scroll-target="fmi-metodo">Método</button>
+      </nav>
+
+      <section id="fmi-senales" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Señales automáticas</p>
+          </div>
+          <p id="fmi-signals-summary" class="section-summary">
+            Señales rápidas para entender el marco DSBB de España, cuántos sectores cubre la página nacional, qué ventana temporal se ve hoy y qué dice el informe de observancia del FMI.
+          </p>
+        </div>
+
+        <div class="cards" id="fmi-signal-cards">
+          <article class="card"><div class="loading-block">Montando la página nacional del marco FMI...</div></article>
+          <article class="card"><div class="loading-block">Leyendo estándar, sectores y cortes visibles...</div></article>
+          <article class="card"><div class="loading-block">Ordenando temporalidad y fuentes emisoras...</div></article>
+          <article class="card"><div class="loading-block">Resumiendo observancia SDDS Plus...</div></article>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3>Lectura automática</h3>
+            <p id="fmi-insights-copy">Lectura automática del bloque FMI del INE: qué centraliza la página nacional de datos, cómo se reparten los sectores y qué cautelas deja el informe de observancia 2024.</p>
+            <div id="fmi-insights" class="insights">
+              <div class="loading-block">Resumiendo sectores, temporalidad y observancia...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3 id="fmi-tools-title">Acceso y estructura</h3>
+            <p id="fmi-tools-copy">La página combina presentación nacional, enlaces a la fuente emisora, series temporales, metadatos y descarga SDMX dentro del marco DSBB del FMI.</p>
+            <div id="fmi-tool-cards" class="pattern-grid">
+              <div class="loading-block">Preparando portal, fuentes, DSBB y SDMX...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="fmi-sectores" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Sectores y marco</p>
+          </div>
+          <p id="fmi-catalog-summary" class="section-summary">
+            Cada ficha resume un bloque operativo del portal FMI del INE: sector real, fiscal, financiero, exterior y observancia del estándar SDDS Plus.
+          </p>
+        </div>
+
+        <div id="fmi-catalog" class="comparison-stack">
+          <div class="loading-block">Ordenando los bloques real, fiscal, financiero y exterior...</div>
+        </div>
+      </section>
+
+      <section id="fmi-uso" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Uso práctico</p>
+          </div>
+          <p id="fmi-usage-summary" class="section-summary">
+            Estas pautas sirven para decidir cuándo usar esta puerta macrofinanciera y cuándo bajar a la fuente emisora o al informe de observancia del FMI.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3 id="fmi-usage-title">Cómo usarla bien</h3>
+            <p id="fmi-usage-copy">La mejor entrada suele ser empezar por la página nacional del INE para localizar el indicador y bajar después a la fuente emisora o al SDMX cuando ya necesitas detalle operativo.</p>
+            <div id="fmi-usage-insights" class="insights">
+              <div class="loading-block">Escribiendo pautas de uso...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3 id="fmi-links-title">Accesos directos</h3>
+            <p id="fmi-links-copy">Desde aquí puedes abrir la página nacional del INE, el marco DSBB del FMI y el informe de observancia de España para 2024.</p>
+            <div id="fmi-links" class="source-list">
+              <div class="loading-block">Montando accesos directos...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="fmi-metodo" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Método</p>
+          </div>
+          <p id="fmi-method-summary" class="section-summary">
+            La pieza usa únicamente páginas oficiales del INE y del FMI ya publicadas y mantiene una lectura documental con señales cuantitativas visibles en la NSDP española.
+          </p>
+        </div>
+
+        <div id="fmi-method" class="method-grid">
+          <article class="method-card"><div class="loading-block">Documentando alcance y fuentes oficiales...</div></article>
+        </div>
+      </section>
+    </div>
+
+    <div id="hvd-dashboard-view" class="module-view" hidden>
+      <nav class="tabs-wrap fade-in" aria-label="Secciones del módulo Datos de alto valor HVD">
+        <button class="tab-link" type="button" data-scroll-target="hvd-senales">Señales</button>
+        <button class="tab-link" type="button" data-scroll-target="hvd-catalogo">Catálogo</button>
+        <button class="tab-link" type="button" data-scroll-target="hvd-uso">Uso</button>
+        <button class="tab-link" type="button" data-scroll-target="hvd-metodo">Método</button>
+      </nav>
+
+      <section id="hvd-senales" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Señales automáticas</p>
+          </div>
+          <p id="hvd-signals-summary" class="section-summary">
+            Señales rápidas para entender cuántas colecciones HVD visibles publica el INE, cuántas exponen dataset, bulk download y metadata, y cómo encaja el marco europeo.
+          </p>
+        </div>
+
+        <div class="cards" id="hvd-signal-cards">
+          <article class="card"><div class="loading-block">Montando el catálogo HVD del INE...</div></article>
+          <article class="card"><div class="loading-block">Leyendo cobertura, dataset y bulk...</div></article>
+          <article class="card"><div class="loading-block">Ordenando metadata y reutilización...</div></article>
+          <article class="card"><div class="loading-block">Resumiendo el marco HVD europeo...</div></article>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3>Lectura automática</h3>
+            <p id="hvd-insights-copy">Lectura automática del bloque HVD del INE: qué publica el catálogo, qué tan homogéneos son sus accesos y por qué conviene distinguir entre fila de datos, descarga masiva y marco regulatorio europeo.</p>
+            <div id="hvd-insights" class="insights">
+              <div class="loading-block">Resumiendo cobertura, accesos y marco europeo...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3 id="hvd-tools-title">Canales de acceso</h3>
+            <p id="hvd-tools-copy">La matriz del INE separa dataset, bulk download y metadata; dentro de metadata aparecen enlaces a API, Inventario de Operaciones e informe metodológico cuando existen.</p>
+            <div id="hvd-tool-cards" class="pattern-grid">
+              <div class="loading-block">Preparando dataset, bulkdata y metadata...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="hvd-catalogo" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Catálogo y marco</p>
+          </div>
+          <p id="hvd-catalog-summary" class="section-summary">
+            Cada ficha resume un bloque funcional del catálogo HVD del INE: industria, turismo, cuentas y precios, sector público, demografía, mercado laboral y marco regulatorio.
+          </p>
+        </div>
+
+        <div id="hvd-catalog" class="comparison-stack">
+          <div class="loading-block">Ordenando los bloques del catálogo HVD...</div>
+        </div>
+      </section>
+
+      <section id="hvd-uso" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Uso práctico</p>
+          </div>
+          <p id="hvd-usage-summary" class="section-summary">
+            Estas pautas sirven para decidir cuándo usar el catálogo HVD como puerta de acceso rápida y cuándo bajar a una operación concreta o al marco jurídico europeo.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3 id="hvd-usage-title">Cómo usarlo bien</h3>
+            <p id="hvd-usage-copy">La mejor entrada suele ser empezar por la matriz HVD para localizar el conjunto y luego bajar al dataset, bulk o metadata según necesites tabla navegable, descarga masiva o contexto operativo.</p>
+            <div id="hvd-usage-insights" class="insights">
+              <div class="loading-block">Escribiendo pautas de uso...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3 id="hvd-links-title">Accesos directos</h3>
+            <p id="hvd-links-copy">Desde aquí puedes abrir la portada HVD del INE, el árbol INEbase, una sección temática real y el reglamento europeo que define el marco de reutilización.</p>
+            <div id="hvd-links" class="source-list">
+              <div class="loading-block">Montando accesos directos...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="hvd-metodo" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Método</p>
+          </div>
+          <p id="hvd-method-summary" class="section-summary">
+            La pieza usa exclusivamente páginas oficiales del INE y de EUR-Lex ya publicadas y mantiene una lectura documental sobre acceso, cobertura y reutilización.
+          </p>
+        </div>
+
+        <div id="hvd-method" class="method-grid">
+          <article class="method-card"><div class="loading-block">Documentando alcance y fuentes oficiales...</div></article>
+        </div>
+      </section>
+    </div>
+
+    <div id="ioe-dashboard-view" class="module-view" hidden>
+      <nav class="tabs-wrap fade-in" aria-label="Secciones del módulo Inventario de Operaciones Estadísticas">
+        <button class="tab-link" type="button" data-scroll-target="ioe-senales">Señales</button>
+        <button class="tab-link" type="button" data-scroll-target="ioe-catalogo">Catálogo</button>
+        <button class="tab-link" type="button" data-scroll-target="ioe-uso">Uso</button>
+        <button class="tab-link" type="button" data-scroll-target="ioe-metodo">Método</button>
+      </nav>
+
+      <section id="ioe-senales" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Señales automáticas</p>
+          </div>
+          <p id="ioe-signals-summary" class="section-summary">
+            Señales rápidas para entender cuándo se actualizó el IOE, cuántas rutas ofrece el inventario actual y qué organismos cubre la coordinación estadística visible en la portada.
+          </p>
+        </div>
+
+        <div class="cards" id="ioe-signal-cards">
+          <article class="card"><div class="loading-block">Montando el inventario IOE...</div></article>
+          <article class="card"><div class="loading-block">Leyendo actualización, filtros y organismos...</div></article>
+          <article class="card"><div class="loading-block">Ordenando búsqueda avanzada e histórico...</div></article>
+          <article class="card"><div class="loading-block">Resumiendo fichas operativas reales...</div></article>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3>Lectura automática</h3>
+            <p id="ioe-insights-copy">Lectura automática del IOE: cómo se entra al inventario actual, qué añade la búsqueda avanzada, qué aporta la consulta histórica y qué se aprende de una ficha operativa real.</p>
+            <div id="ioe-insights" class="insights">
+              <div class="loading-block">Resumiendo filtros, fichas y marco programático...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3 id="ioe-tools-title">Puertas de consulta</h3>
+            <p id="ioe-tools-copy">El IOE combina filtros del inventario actual, búsqueda avanzada, consulta histórica y fichas individuales con información sobre organismo, metodología, plan, programa y legislación UE.</p>
+            <div id="ioe-tool-cards" class="pattern-grid">
+              <div class="loading-block">Preparando rutas de consulta y ejemplos de ficha...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="ioe-catalogo" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Catálogo y fichas</p>
+          </div>
+          <p id="ioe-catalog-summary" class="section-summary">
+            Cada ficha resume una pieza clave del IOE: portada, filtros actuales, búsqueda avanzada, consulta histórica y dos ejemplos reales de fichas operativas.
+          </p>
+        </div>
+
+        <div id="ioe-catalog" class="comparison-stack">
+          <div class="loading-block">Ordenando las piezas del IOE...</div>
+        </div>
+      </section>
+
+      <section id="ioe-uso" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Uso práctico</p>
+          </div>
+          <p id="ioe-usage-summary" class="section-summary">
+            Estas pautas sirven para decidir cuándo usar el IOE como brújula del sistema estadístico y cuándo bajar ya a una operación o a su marco programático.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3 id="ioe-usage-title">Cómo usarlo bien</h3>
+            <p id="ioe-usage-copy">La mejor entrada suele ser empezar por el filtro más estable del inventario actual y pasar a la ficha individual cuando ya necesitas responsable, metodología, periodicidad o encaje en plan y programa.</p>
+            <div id="ioe-usage-insights" class="insights">
+              <div class="loading-block">Escribiendo pautas de uso...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3 id="ioe-links-title">Accesos directos</h3>
+            <p id="ioe-links-copy">Desde aquí puedes abrir la portada del IOE, la búsqueda avanzada, la consulta histórica y dos fichas operativas reales contrastadas.</p>
+            <div id="ioe-links" class="source-list">
+              <div class="loading-block">Montando accesos directos...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="ioe-metodo" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Método</p>
+          </div>
+          <p id="ioe-method-summary" class="section-summary">
+            La pieza usa exclusivamente páginas oficiales del INE ya publicadas y mantiene una lectura documental del inventario actual y de las fichas operativas.
+          </p>
+        </div>
+
+        <div id="ioe-method" class="method-grid">
+          <article class="method-card"><div class="loading-block">Documentando alcance y fuentes oficiales...</div></article>
+        </div>
+      </section>
+    </div>
+
+    <div id="education-dashboard-view" class="module-view" hidden>
+      <nav class="tabs-wrap fade-in" aria-label="Secciones del módulo Educación y cultura">
+        <button class="tab-link" type="button" data-scroll-target="education-senales">Señales</button>
+        <button class="tab-link" type="button" data-scroll-target="education-catalogo">Catálogo</button>
+        <button class="tab-link" type="button" data-scroll-target="education-uso">Uso</button>
+        <button class="tab-link" type="button" data-scroll-target="education-metodo">Método</button>
+      </nav>
+
+      <section id="education-senales" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Señales automáticas</p>
+          </div>
+          <p id="education-signals-summary" class="section-summary">
+            Señales rápidas para entender qué operaciones visibles abre hoy la sección, qué cortes recientes aparecen y dónde existen desgloses nacionales o por comunidades autónomas.
+          </p>
+        </div>
+
+        <div class="cards" id="education-signal-cards">
+          <article class="card"><div class="loading-block">Montando la sección Educación y cultura...</div></article>
+          <article class="card"><div class="loading-block">Leyendo cortes visibles y rutas temáticas...</div></article>
+          <article class="card"><div class="loading-block">Ordenando aprendizaje, gasto y cultura documental...</div></article>
+          <article class="card"><div class="loading-block">Resumiendo operaciones verificadas...</div></article>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3>Lectura automática</h3>
+            <p id="education-insights-copy">Lectura automática de la sección: cómo se reparte entre educación formal, gasto, enseñanza privada y cultura documental, y qué rutas conviene abrir según la pregunta.</p>
+            <div id="education-insights" class="insights">
+              <div class="loading-block">Resumiendo operaciones y cortes visibles...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3 id="education-tools-title">Puertas temáticas</h3>
+            <p id="education-tools-copy">La sección combina una portada general y operaciones concretas con distintos horizontes temporales: aprendizaje adulto, gasto educativo, enseñanza privada, bibliotecas y producción editorial.</p>
+            <div id="education-tool-cards" class="pattern-grid">
+              <div class="loading-block">Preparando rutas temáticas...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="education-catalogo" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Catálogo y fichas</p>
+          </div>
+          <p id="education-catalog-summary" class="section-summary">
+            Cada ficha resume una pieza visible de Educación y cultura: portada temática, aprendizaje adulto, gasto de hogares, enseñanza privada y dos frentes culturales documentales.
+          </p>
+        </div>
+
+        <div id="education-catalog" class="comparison-stack">
+          <div class="loading-block">Ordenando el catálogo visible...</div>
+        </div>
+      </section>
+
+      <section id="education-uso" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Uso práctico</p>
+          </div>
+          <p id="education-usage-summary" class="section-summary">
+            Estas pautas sirven para decidir cuándo esta sección funciona como mapa de entrada y cuándo ya toca bajar a una operación concreta o a un resultado territorial.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3 id="education-usage-title">Cómo usarlo bien</h3>
+            <p id="education-usage-copy">La mejor entrada suele ser empezar por la portada temática y saltar luego a la operación que mejor encaja con la pregunta: participación, gasto, financiación o infraestructura cultural.</p>
+            <div id="education-usage-insights" class="insights">
+              <div class="loading-block">Escribiendo pautas de uso...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3 id="education-links-title">Accesos directos</h3>
+            <p id="education-links-copy">Desde aquí puedes abrir la sección general y cinco operaciones oficiales del INE ya verificadas para esta primera iteración.</p>
+            <div id="education-links" class="source-list">
+              <div class="loading-block">Montando accesos directos...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="education-metodo" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Método</p>
+          </div>
+          <p id="education-method-summary" class="section-summary">
+            La pieza usa exclusivamente páginas oficiales del INE y mantiene una lectura documental de acceso temático, no una fusión artificial de resultados heterogéneos.
+          </p>
+        </div>
+
+        <div id="education-method" class="method-grid">
+          <article class="method-card"><div class="loading-block">Documentando alcance y fuentes oficiales...</div></article>
+        </div>
+      </section>
+    </div>
+
+    <div id="social-analysis-dashboard-view" class="module-view" hidden>
+      <nav class="tabs-wrap fade-in" aria-label="Secciones del módulo Análisis sociales">
+        <button class="tab-link" type="button" data-scroll-target="social-analysis-senales">Señales</button>
+        <button class="tab-link" type="button" data-scroll-target="social-analysis-catalogo">Catálogo</button>
+        <button class="tab-link" type="button" data-scroll-target="social-analysis-uso">Uso</button>
+        <button class="tab-link" type="button" data-scroll-target="social-analysis-metodo">Método</button>
+      </nav>
+
+      <section id="social-analysis-senales" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Señales automáticas</p>
+          </div>
+          <p id="social-analysis-signals-summary" class="section-summary">
+            Señales rápidas para entender qué piezas vivas y qué referencias históricas componen hoy Análisis sociales dentro del INE.
+          </p>
+        </div>
+
+        <div class="cards" id="social-analysis-signal-cards">
+          <article class="card"><div class="loading-block">Montando la sección Análisis sociales...</div></article>
+          <article class="card"><div class="loading-block">Leyendo síntesis de género y comparación europea...</div></article>
+          <article class="card"><div class="loading-block">Separando operaciones activas e históricas...</div></article>
+          <article class="card"><div class="loading-block">Resumiendo accesos oficiales verificados...</div></article>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3>Lectura automática</h3>
+            <p id="social-analysis-insights-copy">Lectura automática del bloque: qué parte funciona como síntesis viva, qué piezas quedan ya como archivo y dónde aparece comparación internacional u opinión pública.</p>
+            <div id="social-analysis-insights" class="insights">
+              <div class="loading-block">Resumiendo la capa social y documental...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3 id="social-analysis-tools-title">Puertas temáticas</h3>
+            <p id="social-analysis-tools-copy">La sección combina una síntesis de género en actualización continua, una publicación europea, dos referencias históricas del INE y un enlace a barómetros de opinión de otro organismo.</p>
+            <div id="social-analysis-tool-cards" class="pattern-grid">
+              <div class="loading-block">Preparando accesos y fichas temáticas...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="social-analysis-catalogo" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Catálogo y fichas</p>
+          </div>
+          <p id="social-analysis-catalog-summary" class="section-summary">
+            Cada ficha resume una pieza visible de Análisis sociales: portada, síntesis de género, retrato europeo, indicadores sociales, hogares y medio ambiente y barómetros de opinión.
+          </p>
+        </div>
+
+        <div id="social-analysis-catalog" class="comparison-stack">
+          <div class="loading-block">Ordenando el catálogo visible...</div>
+        </div>
+      </section>
+
+      <section id="social-analysis-uso" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Uso práctico</p>
+          </div>
+          <p id="social-analysis-usage-summary" class="section-summary">
+            Estas pautas sirven para decidir cuándo esta sección responde mejor como mapa de síntesis social y cuándo conviene bajar ya a una estadística base o a otro organismo.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3 id="social-analysis-usage-title">Cómo usarlo bien</h3>
+            <p id="social-analysis-usage-copy">La mejor entrada suele ser empezar por la portada del bloque y saltar luego a la pieza adecuada según la pregunta: género en España, comparación UE, archivo social o opinión pública.</p>
+            <div id="social-analysis-usage-insights" class="insights">
+              <div class="loading-block">Escribiendo pautas de uso...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3 id="social-analysis-links-title">Accesos directos</h3>
+            <p id="social-analysis-links-copy">Desde aquí puedes abrir la categoría oficial, la síntesis Mujeres y hombres en España, la publicación europea, dos referencias históricas y la ficha IOE de Barómetros de Opinión.</p>
+            <div id="social-analysis-links" class="source-list">
+              <div class="loading-block">Montando accesos directos...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="social-analysis-metodo" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Método</p>
+          </div>
+          <p id="social-analysis-method-summary" class="section-summary">
+            La pieza usa exclusivamente páginas oficiales del INE y mantiene una lectura documental y de síntesis, no una fusión artificial de resultados heterogéneos.
+          </p>
+        </div>
+
+        <div id="social-analysis-method" class="method-grid">
+          <article class="method-card"><div class="loading-block">Documentando alcance y fuentes oficiales...</div></article>
+        </div>
+      </section>
+    </div>
+
+    <div id="electoral-processes-dashboard-view" class="module-view" hidden>
+      <nav class="tabs-wrap fade-in" aria-label="Secciones del módulo Procesos electorales">
+        <button class="tab-link" type="button" data-scroll-target="electoral-processes-senales">Señales</button>
+        <button class="tab-link" type="button" data-scroll-target="electoral-processes-catalogo">Catálogo</button>
+        <button class="tab-link" type="button" data-scroll-target="electoral-processes-uso">Uso</button>
+        <button class="tab-link" type="button" data-scroll-target="electoral-processes-metodo">Método</button>
+      </nav>
+
+      <section id="electoral-processes-senales" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Señales automáticas</p>
+          </div>
+          <p id="electoral-processes-signals-summary" class="section-summary">
+            Señales rápidas para entender qué publica hoy el INE sobre procesos electorales y qué parte del trabajo real de la Oficina del Censo Electoral vive en el portal operativo.
+          </p>
+        </div>
+
+        <div class="cards" id="electoral-processes-signal-cards">
+          <article class="card"><div class="loading-block">Montando la sección Procesos electorales...</div></article>
+          <article class="card"><div class="loading-block">Leyendo resultados recientes y portal operativo...</div></article>
+          <article class="card"><div class="loading-block">Separando censos, voto por correo y publicaciones...</div></article>
+          <article class="card"><div class="loading-block">Resumiendo fuentes oficiales verificadas...</div></article>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3>Lectura automática</h3>
+            <p id="electoral-processes-insights-copy">Lectura automática del bloque: qué parte son resultados ya publicados, qué parte sigue como servicio operativo del censo electoral y dónde están las series útiles.</p>
+            <div id="electoral-processes-insights" class="insights">
+              <div class="loading-block">Resumiendo la capa electoral del INE...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3 id="electoral-processes-tools-title">Puertas temáticas</h3>
+            <p id="electoral-processes-tools-copy">La sección combina una operación estadística visible en INEbase con rutas del portal Censo Electoral para competencias, cifras de electores y documentación por convocatoria.</p>
+            <div id="electoral-processes-tool-cards" class="pattern-grid">
+              <div class="loading-block">Preparando accesos y fichas temáticas...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="electoral-processes-catalogo" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Catálogo y fichas</p>
+          </div>
+          <p id="electoral-processes-catalog-summary" class="section-summary">
+            Cada ficha resume una pieza visible de Procesos electorales: categoría INEbase, resultados de la OCE, competencias, cifras de electores y publicaciones por convocatoria.
+          </p>
+        </div>
+
+        <div id="electoral-processes-catalog" class="comparison-stack">
+          <div class="loading-block">Ordenando el catálogo visible...</div>
+        </div>
+      </section>
+
+      <section id="electoral-processes-uso" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Uso práctico</p>
+          </div>
+          <p id="electoral-processes-usage-summary" class="section-summary">
+            Estas pautas sirven para decidir cuándo este bloque responde preguntas de censo y procedimiento electoral y cuándo no conviene confundirlo con un panel de escrutinio político.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-block">
+            <h3 id="electoral-processes-usage-title">Cómo usarlo bien</h3>
+            <p id="electoral-processes-usage-copy">La mejor entrada suele ser empezar por los resultados de la OCE si buscas una convocatoria concreta y saltar al portal del censo cuando la pregunta sea de trámites, competencias o series anuales de electores.</p>
+            <div id="electoral-processes-usage-insights" class="insights">
+              <div class="loading-block">Escribiendo pautas de uso...</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3 id="electoral-processes-links-title">Accesos directos</h3>
+            <p id="electoral-processes-links-copy">Desde aquí puedes abrir la categoría oficial, los resultados de la OCE, las competencias electorales, las cifras de electores y las publicaciones descargables por tipo de elección.</p>
+            <div id="electoral-processes-links" class="source-list">
+              <div class="loading-block">Montando accesos directos...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="electoral-processes-metodo" class="fade-in">
+        <div class="section-head">
+          <div>
+            <p class="section-title">Método</p>
+          </div>
+          <p id="electoral-processes-method-summary" class="section-summary">
+            La pieza usa exclusivamente páginas oficiales del INE y separa resultados publicados, información operativa del censo y series de electores para no mezclar naturalezas distintas.
+          </p>
+        </div>
+
+        <div id="electoral-processes-method" class="method-grid">
+          <article class="method-card"><div class="loading-block">Documentando alcance y fuentes oficiales...</div></article>
+        </div>
+      </section>
+    </div>
+
+    <div id="placeholder-view" class="module-view" hidden></div>
+  </main>
+
+  <footer>
+    <span>Observatorio construido sobre fuentes oficiales: API JSON del INE, INEbase y portales institucionales vinculados.</span>
+    <span id="render-timestamp"></span>
+  </footer>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

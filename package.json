@@ -1,0 +1,17 @@
+{
+  "name": "observatorio-ine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Proyecto web modular para explorar patrones del INE usando solo la API JSON oficial.",
+  "scripts": {
+    "dev": "node scripts/dev-server.mjs . 3000",
+    "start": "node scripts/dev-server.mjs . 3000",
+    "fetch:initial": "node scripts/fetch-initial.mjs",
+    "fetch:strict": "node scripts/fetch-initial.mjs --strict",
+    "validate:data": "python3 scripts/validate_synthesis_artifacts.py",
+    "refresh:data": "node scripts/fetch-initial.mjs && node scripts/build.mjs",
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/dev-server.mjs dist 4173"
+  }
+}
