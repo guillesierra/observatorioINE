@@ -1,114 +1,67 @@
 # Observatorio INE
 
-Proyecto web modular, sin framework y sin dependencias externas, para explorar módulos temáticos del INE usando solo la API JSON oficial.
+Aplicación web estática, modular y sin framework para explorar indicadores del INE usando la API JSON oficial.
 
 ## Requisitos
 
-- Node.js 16 o superior
-- Python 3 disponible en el sistema para construir y validar la base SQLite local
+- Node.js `>=16`
+- Python 3 (solo para flujo de datos y validación de artefactos)
 
-## Scripts
+## Arranque rápido
 
-- `npm run dev`
-  Levanta un servidor estático local en `http://localhost:3000`
+```bash
+npm run dev
+```
 
-- `npm run fetch:initial`
-  Ejecuta el fetch inicial multitemático, genera JSON intermedio, snapshot público en `src/generated/` y puebla `data/observatory.sqlite`
+Servidor local en `http://localhost:3000`.
 
-- `npm run fetch:strict`
-  Igual que el fetch inicial, pero falla en cuanto un dataset da error de carga o extracción
+## Scripts disponibles
 
-- `npm run build`
-  Genera una copia lista para desplegar en `dist/`
+- `npm run dev`: sirve la raíz del proyecto en `3000`.
+- `npm run start`: alias de `dev`.
+- `npm run fetch:initial`: ingesta multitemática inicial y generación de artefactos.
+- `npm run fetch:strict`: igual que `fetch:initial`, pero falla al primer dataset con error.
+- `npm run validate:data`: valida coherencia entre JSON, snapshot JS y SQLite.
+- `npm run refresh:data`: ejecuta `fetch:initial` y luego `build`.
+- `npm run build`: genera versión estática en `dist/`.
+- `npm run preview`: sirve `dist/` en `http://localhost:4173`.
 
-- `npm run validate:data`
-  Comprueba que JSON, snapshot JS y SQLite tengan conteos coherentes
+## Flujo de datos (síntesis)
 
-- `npm run refresh:data`
-  Ejecuta `fetch:initial` y después recompone `dist/`
+1. `fetch:initial` descarga y normaliza datasets conectados.
+2. Se calculan métricas, relaciones, ejes y anomalías territoriales.
+3. Se escriben artefactos locales en `data/` y snapshot web en `src/generated/synthesis-dataset.js`.
+4. `validate:data` comprueba consistencia entre artefactos.
 
-- `npm run preview`
-  Sirve el contenido de `dist/` en `http://localhost:4173`
+Nota: la app en navegador no lee SQLite directamente; consume el snapshot generado en `src/generated/`.
 
-## Estructura
+## Estructura del proyecto
 
-- `index.html`
-  Shell de la página y puntos de montaje de portada, módulos padre y submódulos
+- `index.html`: shell principal y puntos de montaje de vistas.
+- `styles/`: capas de estilo (`base`, `layout`, `components`, `main`).
+- `src/main.js`: bootstrap de la aplicación.
+- `src/app/`: navegación, plantillas de portada y render global.
+- `src/config/`: constantes del INE y árbol de navegación.
+- `src/modules/`: módulos temáticos (servicio, análisis y render por submódulo).
+- `src/services/`: acceso a API y soporte de cache.
+- `src/generated/`: snapshot generado para consumo en frontend.
+- `scripts/`: servidor local, build y pipeline de datos.
+- `data/`: artefactos locales de ingesta (no consumidos directamente por la web).
 
-- `styles/`
-  Estilos separados por capas (`base`, `layout`, `components`)
+## Navegación de la app
 
-- `src/config/`
-  Constantes de la API del INE
+- `#home`: portada general.
+- `#<modulo-padre>`: vista padre.
+- `#<modulo-padre>/<submodulo>`: vista específica.
 
-- `src/config/navigation.js`
-  Árbol de módulos padre y submódulos de toda la navegación temática
+## Añadir un submódulo
 
-- `src/services/`
-  Acceso a la API, resolución de filtros/metadatos y caché persistente ligera
-
-- `src/utils/`
-  Formateadores y utilidades reutilizables
-
-- `src/app/`
-  Navegación global, plantillas de portada/módulos padre y orquestación principal
-
-- `src/modules/`
-  Módulos analíticos por área. La primera implementación completa está en `src/modules/ipc/`
-
-- `scripts/`
-  Servidor local, build estático y canalización de fetch/SQLite/validación sin dependencias externas
-
-- `data/`
-  Artefactos locales generados por la ingesta inicial (`initial-fetch-metrics.json`, `synthesis-analysis.json`, `observatory.sqlite`)
-
-- `src/generated/`
-  Snapshots públicos listos para consumo desde la web estática
+1. Declarar entrada en `src/config/navigation.js`.
+2. Crear carpeta en `src/modules/<modulo>/`.
+3. Implementar `service.js` (carga/preparación de datos).
+4. Implementar `analysis.js` y `render.js`.
+5. Registrar el módulo en `src/modules/index.js`.
 
 ## Despliegue
 
-El build deja una web estática en `dist/`, así que puedes servirla después desde:
-
-- Nginx
-- Apache
-- un contenedor estático
-- cualquier hosting de archivos estáticos
-
-## Niveles de navegación
-
-- `#home`
-  Portada general con todos los módulos padre
-
-- `#modulo-padre`
-  Vista padre del área, con sus submódulos
-
-- `#modulo-padre/submodulo`
-  Vista específica del submódulo
-
-En las vistas internas aparece un subheader general que permite volver a la portada o subir al módulo padre.
-
-## Cómo añadir un submódulo nuevo
-
-1. Declara la pestaña o subpestaña en `src/config/navigation.js`
-2. Crea su carpeta en `src/modules/`
-3. Añade su servicio de datos en `src/modules/<modulo>/service.js`
-4. Añade análisis y render en `src/modules/<modulo>/`
-5. Registra el módulo conectado en `src/modules/index.js`
-6. Marca la subpestaña como conectada en `src/config/navigation.js`
-
-## Pipeline de síntesis estadística
-
-1. `npm run fetch:initial`
-2. Se descargan datasets cuantitativos ya conectados al observatorio
-3. Se normalizan territorios y se generan métricas reutilizables
-4. Se calculan correlaciones, ejes latentes y anomalías territoriales
-5. Se persisten artefactos en JSON, módulo generado y SQLite
-6. Se valida que los conteos entre artefactos coincidan
-
-La web no lee SQLite directamente desde navegador. Consume el snapshot generado en `src/generated/synthesis-dataset.js`, derivado de esa base local.
-
-## Estado actual
-
-- La navegación temática ya está conectada
-- `Síntesis estadística` usa una base inicial multitemática en lugar de un cruce manual de dos módulos
-- La SQLite local guarda métricas, features analíticas, relaciones, perfiles territoriales y salud de ingesta
+`npm run build` deja una web estática en `dist/` lista para servir con Nginx, Apache o cualquier hosting de estáticos.
